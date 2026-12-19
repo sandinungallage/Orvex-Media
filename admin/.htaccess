@@ -1,0 +1,6 @@
+Options -Indexes
+<FilesMatch "^(_.*|config|setup-code)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
