@@ -1,16 +1,16 @@
-# Monoline – Free Design Agency HTML Template
+# Orvex Media – Free Design Agency HTML Template
 #### Preview
 
- - [Demo](https://themewagon.github.io/monoline/)
+ - [Demo](https://themewagon.github.io/Orvex Media/)
 
 #### Download
- - [Download from ThemeWagon](https://themewagon.com/themes/monoline/)
+ - [Download from ThemeWagon](https://themewagon.com/themes/Orvex Media/)
 
 ## Getting Started
 
 1. Clone Repository
 ```
-git clone https://github.com/themewagon/monoline.git
+git clone https://github.com/themewagon/Orvex Media.git
 ```
 
 ## Author 
