@@ -1,0 +1,17 @@
+{
+  "name": "monoline-footer",
+  "version": "1.0.0",
+  "description": "A configurable, responsive footer extracted from the Monoline site design.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/footer.css",
+    "./assets/*": "./assets/*"
+  },
+  "files": ["src", "assets", "README.md", "LICENSE"],
+  "keywords": ["footer", "responsive", "vanilla-js", "component"],
+  "license": "MIT",
+  "sideEffects": ["./src/footer.css"]
+}

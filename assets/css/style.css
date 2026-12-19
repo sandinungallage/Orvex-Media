@@ -1481,15 +1481,67 @@ text-transform: uppercase;}
  * 17.START PARTNER DESIGN
  * ----------------------------------------------------------------------------------------
 */
-.partner-logo {padding-bottom: 40px;}
-.single_logo {}
-.single_logo a img {
-	width:100px;
+.partner-logo {
+	padding: 64px 0 72px;
+	overflow: hidden;
+}
+.partner-logo-title {
+	margin: 0 0 36px;
+	color: #232a34;
+	font-size: 30px;
+	font-weight: 700;
+	text-align: center;
+}
+.partner-logo-viewport {
+	width: 100%;
+	overflow: hidden;
+}
+.partner-logo-track {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+	animation: partner-logo-scroll 32s linear infinite;
+}
+.partner-logo-group {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 56px;
+	padding-right: 56px;
+}
+.single_logo {
+	display: flex;
+	flex: 0 0 128px;
+	align-items: center;
+	justify-content: center;
+	height: 88px;
+}
+.single_logo img {
+	display: block;
+	width: auto;
+	max-width: 140px;
+	height: auto;
+	max-height: 70px;
 	-webkit-transition: 0.2s;
 	-o-transition: 0.2s;
 	transition: 0.2s;
 }
-.single_logo a img:hover{opacity: 1;}
+.partner-logo-viewport:hover .single_logo img {opacity: 1;}
+@keyframes partner-logo-scroll {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+@media (max-width: 767px) {
+	.partner-logo {padding: 48px 0 56px;}
+	.partner-logo-title {margin-bottom: 24px; font-size: 24px;}
+	.partner-logo-track {animation-duration: 32s;}
+	.partner-logo-group {gap: 32px; padding-right: 32px;}
+	.single_logo {flex-basis: 112px; height: 76px;}
+	.single_logo img {max-width: 123px; max-height: 62px;}
+}
+@media (prefers-reduced-motion: reduce) {
+	.partner-logo-track {animation-duration: 64s;}
+}
 
 /*
  * ----------------------------------------------------------------------------------------
