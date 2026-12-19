@@ -1,0 +1,9 @@
+{
+  "name": "orvex-media-website",
+  "version": "1.0.0",
+  "description": "ORVEX Media - Defy the Ordinary. Define the Digital.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 3000"
+  }
+}

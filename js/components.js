@@ -1,0 +1,250 @@
+/* ORVEX Media - shared components.
+   Pages mark where a component goes with <div data-component="name"></div>.
+   Each renderer below returns one root element's HTML; optional init() wires its behaviour. */
+(function () {
+  "use strict";
+  var C = window.ORVEX;
+  var page = document.body.dataset.page || "";
+
+  /* ---------- Data ---------- */
+  var NAV = [
+    ["home", "index.html", "Home"],
+    ["about", "about.html", "About Us"],
+    ["services", "service.html", "Services"],
+    ["pricing", "pricing.html", "Our Pricing Plan"],
+    ["blog", "blog.html", "Blog"],
+    ["contact", "contact.html", "Contact Us"]
+  ];
+
+  var SERVICES = [
+    ["bar-chart", "Production Data Analytics", "Turn campaign and sales data into clear dashboards and decisions you can act on.", "#ff5a3c,#ff9d3c"],
+    ["line-chart", "Online Rate Marketing", "Grow conversions and revenue with offers, funnels and channels tuned for return.", "#c026d3,#ff5a3c"],
+    ["paint-brush", "Creative and Content Production", "Videos, graphics and copy that tell your story and keep your audience engaged.", "#6d5dfc,#c026d3"],
+    ["pie-chart", "Market Analysis Solutions", "Understand your competitors, customers and market so you can position with confidence.", "#00b4d8,#6d5dfc"],
+    ["bullhorn", "Paid Search Marketing", "Google and social ad campaigns built, managed and tracked to bring in qualified leads.", "#ff5a3c,#c026d3"],
+    ["search", "Search Engine Optimization", "Rank higher, earn trust and bring the right customers to your website.", "#1fa855,#00b4d8"]
+  ];
+
+  var PLANS = [
+    ["Basic Plan", 15000, "For small businesses starting their digital journey.",
+      ["Social media setup and 12 posts a month", "Basic on-page SEO", "1 ad platform management", "Monthly performance report", "Email support"]],
+    ["Advance Plan", 25000, "For growing brands that want steady leads and visibility.",
+      ["Everything in Basic", "20 posts and 2 short videos a month", "Full SEO with keyword tracking", "2 ad platforms with A/B testing", "Fortnightly reports and strategy call", "Email and WhatsApp support"], true],
+    ["Premium Plan", 35000, "For established brands that want a full marketing team.",
+      ["Everything in Advance", "Brand identity refresh", "4 videos a month and content calendar", "Advanced analytics dashboard", "Conversion rate optimization", "Dedicated manager and priority support"]]
+  ];
+
+  var TESTIMONIALS = [
+    ["Nimal Perera", "Owner, Jaffna Retail Co.", "Our online enquiries doubled within three months. The team explains every number in plain language."],
+    ["Aishwarya Kumar", "Marketing Head, Northern Foods", "Their video content gave our brand a look we never had before. Communication was always quick."],
+    ["Ravi Sinnathamby", "Founder, BuildRight", "We went from nowhere on Google to page one for our key searches. Highly recommended."],
+    ["Fathima Rizwan", "Director, Bloom Boutique", "Professional, creative and reliable. Our ad budget finally brings measurable sales."]
+  ];
+
+  var POSTS = [
+    ["5 Social Media Trends to Watch in 2027", "December 15, 2026", "Marketing", "A quick look at the content formats and platform shifts that will shape how brands show up online next year."],
+    ["Why Your Brand Identity Is More Than a Logo", "December 10, 2026", "Branding", "Colors, voice, visuals and consistency: what really makes a brand memorable and trusted."],
+    ["How Short-Form Video Drives Real Business Results", "December 5, 2026", "Video", "Short videos are more than entertainment. Here is how to turn views into leads and sales."],
+    ["Website Design Mistakes That Cost You Customers", "November 28, 2026", "Web Design", "Slow pages, unclear messaging and hidden contact details: the common problems that send visitors away."],
+    ["A Simple Content Calendar to Keep Your Brand Consistent", "November 20, 2026", "Social Media", "Plan once, post with confidence. A straightforward way to stay consistent without burning out."],
+    ["SEO Basics Every Small Business Should Know", "November 12, 2026", "SEO", "The simple, practical steps that help customers find your business when they search online."]
+  ];
+
+  var WORKS = [
+    ["web seo", "Web Design & SEO project"],
+    ["branding", "Branding project"],
+    ["web digital", "Web Design & Social project"],
+    ["digital seo", "Social & SEO project"],
+    ["web seo", "Web Design & SEO project"]
+  ];
+  var FILTERS = [["all", "All"], ["branding", "Branding"], ["web", "Web Design"], ["seo", "SEO"], ["digital", "Social & Video"]];
+
+  var SOCIAL_ICONS = {
+    facebook: '<i class="fa fa-facebook"></i>',
+    instagram: '<i class="fa fa-instagram"></i>',
+    linkedin: '<i class="fa fa-linkedin"></i>',
+    tiktok: '<svg viewBox="0 0 448 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M448 209.9a210.1 210.1 0 0 1-122.8-39.3v178.8A162.6 162.6 0 1 1 185 188.3v89.9a74.6 74.6 0 1 0 52.2 71.2V0h88a121 121 0 0 0 1.9 22.2 122.2 122.2 0 0 0 53.9 80.2 121.4 121.4 0 0 0 67 20.1z"/></svg>'
+  };
+
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var logo = '<a class="logo" href="index.html" aria-label="' + C.brand + ' home"><img src="assets/img/logo.png" alt="' + C.brand + '"></a>';
+
+  /* ---------- Renderers ---------- */
+  var R = {};
+
+  R.header = function () {
+    var links = NAV.map(function (n) {
+      return '<li><a href="' + n[1] + '"' + (n[0] === page ? ' class="on" aria-current="page"' : "") + ">" + n[2] + "</a></li>";
+    }).join("");
+    return '<a class="skip" href="#main">Skip to content</a>' +
+      '<header id="hd"><div class="w nv">' + logo +
+      '<ul id="mn">' + links + '<li class="nav-cta"><a href="contact.html">Let\u2019s Talk</a></li></ul>' +
+      '<div class="nr"><a class="ph" href="tel:' + C.phone + '"><i class="fa fa-phone" aria-hidden="true"></i>' + C.phoneDisplay + "</a>" +
+      '<a class="btn" href="contact.html">Let\u2019s Talk</a>' +
+      '<button class="tg" id="tg" aria-label="Menu" aria-expanded="false" aria-controls="mn"><i class="fa fa-bars" aria-hidden="true"></i></button></div>' +
+      "</div></header>";
+  };
+
+  R.footer = function () {
+    var social = Object.keys(SOCIAL_ICONS).filter(function (k) { return C.social[k]; }).map(function (k) {
+      return '<a href="' + esc(C.social[k]) + '" target="_blank" rel="noopener" aria-label="' + k.charAt(0).toUpperCase() + k.slice(1) + '">' + SOCIAL_ICONS[k] + "</a>";
+    }).join("");
+    var svc = SERVICES.map(function (s) { return '<li><a href="service.html#services">' + s[1] + "</a></li>"; }).join("");
+    return '<footer><div class="w"><div class="fg">' +
+      "<div>" + logo + "<p>" + C.tagline + " " + C.brand + " is a digital media agency helping brands stand out online.</p>" +
+      (social ? '<div class="sc">' + social + "</div>" : "") + "</div>" +
+      "<div><h4>Our Services</h4><ul>" + svc + "</ul></div>" +
+      '<div><h4>Company</h4><ul><li><a href="about.html">About ORVEX</a></li><li><a href="index.html#portfolio">Our Work</a></li><li><a href="pricing.html#faq">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>' +
+      '<div><h4>Get in Touch</h4><ul><li><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:' + C.phone + '">' + C.phoneDisplay + "</a></li>" +
+      '<li><i class="fa fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a></li>' +
+      '<li><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:' + C.email + '">' + C.email + "</a></li></ul>" +
+      '<form class="nl" data-form="newsletter"><input type="email" name="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form>' +
+      '<p class="fs" role="status" aria-live="polite"></p></div>' +
+      '</div><div class="cb"><span>&copy; <span data-year>2026</span> ' + C.brand + ". All Rights Reserved.</span></div></div></footer>";
+  };
+
+  R.cta = function (el) {
+    var d = el.dataset;
+    return '<section class="cta" data-r><h2>' + (d.title || "Let\u2019s Collaborate With Our Experts") + '</h2><p class="lead">Tell us about your goals and we\u2019ll show you how ' + C.brand + ' can reach them.</p>' +
+      '<div class="bs"><a class="btn" href="contact.html">Request a Demo</a><a class="btn o" href="contact.html">Contact Us</a>' +
+      '<a class="btn wa" href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a></div></section>';
+  };
+
+  R.services = function (el) {
+    var enquire = el.dataset.link === "enquire";
+    return '<div class="grid">' + SERVICES.map(function (s) {
+      var href = enquire ? "contact.html?service=" + encodeURIComponent(s[1]) : "service.html#services";
+      return '<article class="sv" data-r><div class="ic" style="background:linear-gradient(135deg,' + s[3] + ')"><i class="fa fa-' + s[0] + '" aria-hidden="true"></i></div>' +
+        "<h3>" + s[1] + "</h3><p>" + s[2] + '</p><a class="more" href="' + href + '">' + (enquire ? "Enquire Now" : "More Details") + ' <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></article>';
+    }).join("") + "</div>";
+  };
+
+  R.pricing = function () {
+    return '<section class="sec" id="pricing"><div class="w ctr" data-r><h2>Choose the Best and Most Reliable Pricing Plan</h2>' +
+      '<p class="lead">Simple monthly plans that scale with your business. Switch to yearly billing and save 30%.</p>' +
+      '<div class="tgl"><span>Monthly</span><button class="sw" id="sw" aria-pressed="false" aria-label="Switch to yearly billing"></button><span>Yearly <span class="sv30">Save 30%</span></span></div>' +
+      '<div class="pg" id="pg" aria-live="polite"></div></div></section>';
+  };
+  R.pricing.init = function (root) {
+    var money = function (n) { return C.currency + n.toLocaleString("en-IN"); };
+    var grid = root.querySelector("#pg"), sw = root.querySelector("#sw");
+    function draw(yearly) {
+      grid.innerHTML = PLANS.map(function (p) {
+        var m = p[1], v = yearly ? Math.round(m * 12 * 0.7) : m;
+        return '<div class="pc' + (p[4] ? " best" : "") + '">' + (p[4] ? '<span class="bd">Best Choice</span>' : "") +
+          "<h3>" + p[0] + "</h3><p>" + p[2] + '</p><div class="pr">' + money(v) + " <small>/ " + (yearly ? "Yearly" : "Monthly") + "</small></div>" +
+          '<div class="yn">' + (yearly ? money(Math.round(m * 0.7)) + " a month, 30% off" : "") + "</div>" +
+          "<ul>" + p[3].map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>" +
+          '<a class="btn' + (p[4] ? "" : " o") + '" href="contact.html?plan=' + encodeURIComponent(p[0]) + '">Choose ' + p[0].split(" ")[0] + "</a></div>";
+      }).join("");
+    }
+    draw(false);
+    sw.addEventListener("click", function () {
+      var y = sw.getAttribute("aria-pressed") !== "true";
+      sw.setAttribute("aria-pressed", y);
+      draw(y);
+    });
+  };
+
+  R.testimonials = function () {
+    return '<section class="sec why"><div class="w ctr" data-r><h2>What Our Clients Say</h2>' +
+      '<div class="rt"><b>5.0</b><span class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</span><small>Google reviews</small></div>' +
+      '<div class="car" tabindex="0" aria-label="Client testimonials">' + TESTIMONIALS.map(function (t) {
+        return '<figure class="tc"><div class="stars" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</div><p>\u201C' + t[2] + "\u201D</p><h4>" + t[0] + "</h4><span>" + t[1] + "</span></figure>";
+      }).join("") + "</div>" +
+      '<div class="cn"><button class="pv" aria-label="Previous testimonials"><i class="fa fa-angle-left" aria-hidden="true"></i></button><button class="nx" aria-label="Next testimonials"><i class="fa fa-angle-right" aria-hidden="true"></i></button></div></div></section>';
+  };
+  R.testimonials.init = function (root) {
+    var car = root.querySelector(".car");
+    var step = function (dir) {
+      var tc = car.querySelector(".tc");
+      car.scrollBy({ left: dir * (tc.offsetWidth + 22), behavior: "smooth" });
+    };
+    root.querySelector(".nx").addEventListener("click", function () { step(1); });
+    root.querySelector(".pv").addEventListener("click", function () { step(-1); });
+  };
+
+  R.partners = function () {
+    var imgs = "";
+    for (var i = 1; i <= 6; i++) imgs += '<img src="assets/img/partner/' + i + '.png" alt="" loading="lazy">';
+    return '<section class="sec lg"><div class="w ctr" data-r><h2>Brands That Trust Us</h2><div class="lr">' + imgs + "</div></div></section>";
+  };
+
+  R.contact = function (el) {
+    var d = el.dataset;
+    return '<section class="sec' + (d.alt != null ? " why" : "") + '" id="contact"><div class="w ctr" data-r><h2>' + (d.title || "Get in Touch") + "</h2>" +
+      '<p class="lead">Have a project in mind? Send us a message and we will get back to you with ideas, not a sales pitch.</p>' +
+      '<form class="cf" data-form="contact">' +
+      '<input type="text" name="name" placeholder="Your name" required aria-label="Your name" autocomplete="name">' +
+      '<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">' +
+      '<input class="fw" type="text" name="subject" placeholder="Subject (e.g. Website, Branding, Social Media)" required aria-label="Subject">' +
+      '<textarea class="fw" rows="6" name="message" placeholder="Tell us about your project" required aria-label="Message"></textarea>' +
+      '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="btn fw" type="submit">Send Message</button><p class="fs" role="status" aria-live="polite"></p></form>' +
+      (d.chat != null ? '<p class="contact-note">Prefer chat? <a class="link" href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a class="link" href="tel:' + C.phone + '">' + C.phoneDisplay + "</a>.</p>" : "") +
+      "</div></section>";
+  };
+
+  R["contact-cards"] = function () {
+    var card = function (grad, icon, h, p, href, label, ext) {
+      return '<article class="sv" data-r><div class="ic" style="background:linear-gradient(135deg,' + grad + ')"><i class="fa fa-' + icon + '" aria-hidden="true"></i></div><h3>' + h + "</h3><p>" + p + '</p><a class="more" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a></article>";
+    };
+    return '<div class="grid" style="margin-top:0">' +
+      card("#ff5a3c,#ff9d3c", "phone", "Call Us", "Talk to our team about your project.", "tel:" + C.phone, C.phoneDisplay) +
+      card("#1fa855,#00b4d8", "whatsapp", "WhatsApp", "Message us for a quick reply.", "https://wa.me/" + C.whatsapp, C.phoneDisplay, true) +
+      card("#6d5dfc,#c026d3", "envelope", "Email Us", "Send us a message and we will reply soon.", "mailto:" + C.email, C.email) + "</div>";
+  };
+
+  R.blog = function (el) {
+    var n = +el.dataset.limit || POSTS.length;
+    return '<div class="grid bl">' + POSTS.slice(0, n).map(function (b, i) {
+      return '<article class="sv" data-r><img src="assets/img/blog/' + (i + 1) + '.jpg" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + b[1] + " | " + b[2] + '</div>' +
+        '<h3><a href="blog_single.html">' + b[0] + "</a></h3><p>" + b[3] + '</p><a class="more" href="blog_single.html">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></article>';
+    }).join("") + "</div>";
+  };
+
+  R.portfolio = function () {
+    return '<div class="pfw"><div class="fl" role="group" aria-label="Filter projects">' + FILTERS.map(function (f, i) {
+      return '<button type="button" class="' + (i ? "" : "on") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
+    }).join("") + '</div><div class="pf">' + WORKS.map(function (w, i) {
+      return '<div class="pi" data-t="' + w[0] + '"><img src="assets/img/portfolio/' + (i + 1) + '.jpg" alt="' + C.brand + " " + w[1] + '" loading="lazy" width="640" height="480"><button type="button" aria-label="View project ' + (i + 1) + '">View Project</button></div>';
+    }).join("") + '</div><div class="lb" role="dialog" aria-modal="true" aria-label="Project preview"><button type="button" aria-label="Close preview">&times;</button><img alt=""></div></div>';
+  };
+  R.portfolio.init = function (root) {
+    var fl = root.querySelector(".fl"), items = root.querySelectorAll(".pi");
+    fl.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      [].forEach.call(fl.children, function (x) { x.classList.toggle("on", x === b); });
+      [].forEach.call(items, function (p) {
+        p.classList.toggle("hide", !(b.dataset.f === "all" || p.dataset.t.split(" ").indexOf(b.dataset.f) > -1));
+      });
+    });
+    var lb = root.querySelector(".lb"), big = lb.querySelector("img"), last;
+    var close = function () { lb.classList.remove("open"); if (last) last.focus(); };
+    root.querySelector(".pf").addEventListener("click", function (e) {
+      var b = e.target.closest(".pi button");
+      if (!b) return;
+      var img = b.parentNode.querySelector("img");
+      if (img.classList.contains("is-missing")) return;
+      last = b; big.src = img.currentSrc || img.src; big.alt = img.alt;
+      lb.classList.add("open"); lb.querySelector("button").focus();
+    });
+    lb.addEventListener("click", function (e) { if (e.target !== big) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
+  };
+
+  /* ---------- Mount ---------- */
+  document.querySelectorAll("[data-component]").forEach(function (el) {
+    var name = el.dataset.component, fn = R[name];
+    if (!fn) return;
+    el.insertAdjacentHTML("afterend", fn(el));
+    var root = el.nextElementSibling;
+    el.remove();
+    if (fn.init) fn.init(root);
+  });
+})();
