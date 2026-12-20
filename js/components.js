@@ -17,12 +17,12 @@
   ];
 
   var SERVICES = [
-    ["bar-chart", "Production Data Analytics", "Turn campaign and sales data into clear dashboards and decisions you can act on.", "#ff5a3c,#ff9d3c"],
-    ["line-chart", "Online Rate Marketing", "Grow conversions and revenue with offers, funnels and channels tuned for return.", "#c026d3,#ff5a3c"],
-    ["paint-brush", "Creative and Content Production", "Videos, graphics and copy that tell your story and keep your audience engaged.", "#6d5dfc,#c026d3"],
-    ["pie-chart", "Market Analysis Solutions", "Understand your competitors, customers and market so you can position with confidence.", "#00b4d8,#6d5dfc"],
-    ["bullhorn", "Paid Search Marketing", "Google and social ad campaigns built, managed and tracked to bring in qualified leads.", "#ff5a3c,#c026d3"],
-    ["search", "Search Engine Optimization", "Rank higher, earn trust and bring the right customers to your website.", "#1fa855,#00b4d8"]
+    ["paint-brush", "Graphic Design", "Create visually compelling designs that capture attention, communicate your brand and leave a lasting impression.", "#ff5a3c,#ff9d3c"],
+    ["comments", "Social Media Management", "Build your online presence through strategic content, consistent engagement and effective social media management.", "#c026d3,#ff5a3c"],
+    ["desktop", "Website Design & Development", "Transform your ideas into modern, responsive and user-friendly websites that drive business growth.", "#6d5dfc,#c026d3"],
+    ["video-camera", "Video Production", "Bring your brand’s story to life through engaging promotional videos, reels and creative visual content.", "#00b4d8,#6d5dfc"],
+    ["bullhorn", "Digital Marketing & Advertising", "Reach the right audience, increase brand awareness and drive conversions through strategic digital campaigns, SEO and paid advertising.", "#ff5a3c,#c026d3"],
+    ["camera", "Photography & Product Photography", "Showcase your products and brand through professional photography that captures attention and creates impact.", "#1fa855,#00b4d8"]
   ];
 
   var PLANS = [
