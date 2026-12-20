@@ -193,9 +193,13 @@ aside .bx:first-child{margin-top:0}
 .cta2 .btn{margin-top:16px}
 
 /* partners */
-.lr{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;align-items:center;margin-top:40px}
-.lr img{max-width:100%;max-height:56px;margin:auto;opacity:.6;filter:grayscale(1) brightness(1.6);transition:opacity .3s}
-.lr img:hover{opacity:1}
+.lr{display:flex;align-items:center;overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lr-track{display:flex;width:max-content;animation:partner-scroll 24s linear infinite;will-change:transform}
+.lr-group{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;gap:clamp(32px,6vw,84px);padding:0 clamp(16px,3vw,42px)}
+.lr img{display:block;width:clamp(120px,15vw,180px);height:100px;object-fit:contain;opacity:1;filter:none;transition:none}
+.lr:hover .lr-track{animation-play-state:paused}
+@keyframes partner-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lr-track{animation:none;transform:none}.lr{overflow-x:auto;mask-image:none}}
 
 /* 8. Forms ------------------------------------------------ */
 .cf{max-width:760px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}

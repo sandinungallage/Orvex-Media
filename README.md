@@ -30,6 +30,11 @@ Place your original files at these paths (the pages already reference them):
 `assets/img/logo.png`, `home-office.png`, `bg/home-bg.jpg`, `portfolio/1-5.jpg`, `blog/1-6.jpg`, `partner/1-6.png`.
 Until then the logo shows as a text wordmark and missing images are hidden gracefully.
 
+The “Brands That Trust Us” section reads image filenames from the `assets/img/partner/`
+directory listing, so newly added JPG, PNG, GIF, WebP, AVIF or SVG files appear automatically
+when the host serves directory indexes. If your static host disables directory listings, it
+must be configured to expose that folder listing for automatic discovery to work.
+
 ## Forms
 By default forms open the visitor's email app addressed to the address in `js/config.js`.
 For in-page sending, set `formEndpoint` in `js/config.js` to a form service URL (e.g. Formspree).

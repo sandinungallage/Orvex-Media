@@ -74,10 +74,11 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;m
 summary{cursor:pointer;padding:20px 30px 20px 0;font:600 1.02rem Sora;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--a);transition:transform .25s}
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}details[open]{border-color:#4a3a6a}details p{color:var(--mu);padding:0 0 22px}
-.lr{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;align-items:center;margin-top:40px}.lr img{max-width:100%;max-height:56px;margin:auto;opacity:.6;filter:grayscale(1) brightness(1.6);transition:opacity .3s}.lr img:hover{opacity:1}@media(max-width:720px){.lr{grid-template-columns:repeat(3,1fr)}}
+.lr{display:flex;align-items:center;overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.lr-track{display:flex;width:max-content;animation:partner-scroll 24s linear infinite;will-change:transform}.lr-group{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;gap:clamp(32px,6vw,84px);padding:0 clamp(16px,3vw,42px)}.lr img{display:block;width:clamp(120px,15vw,180px);height:100px;object-fit:contain;opacity:1;filter:none;transition:none}.lr:hover .lr-track{animation-play-state:paused}@keyframes partner-scroll{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.lr-track{animation:none;transform:none}.lr{overflow-x:auto;mask-image:none}}
 .pc .dl{margin-bottom:28px;flex:1}.pc .dl li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.pc .dl li::before{content:none}.pc .dl li:last-child{border:0}.dl span{color:var(--mu)}.dl b{font-weight:600;text-align:right;color:#fff}.dl .no b{color:#6b6b78;font-weight:400;text-decoration:line-through}
 .cu{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;text-align:left;padding:34px 38px;border-radius:24px;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box}.cu h3{font-size:1.4rem;margin-bottom:6px}.cu p{color:var(--mu);max-width:560px}.cb2{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:720px){.cu{padding:28px 24px}.cb2,.cb2 .btn{width:100%;text-align:center}}
+.lg{display:inline-flex;align-items:center;line-height:1}.lt{display:none;font:700 1.7rem Sora,sans-serif;letter-spacing:-.01em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.lg.tx .lt{display:inline-block}footer .lg{margin-bottom:16px}
 /* cta */
 .cta{text-align:center;padding:90px 20px;background:radial-gradient(500px 260px at 50% 100%,rgba(192,38,211,.35),transparent),#0a0a10;border-top:1px solid var(--line)}
 .cta .bs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}.wa{background:#1fa855}
@@ -96,7 +97,7 @@ footer img{height:42px;margin-bottom:16px}footer h4{color:#fff;margin-bottom:18p
 </head>
 <body>
 <header id="hd"><div class="w nv">
-<a href="index.html"><img src="assets/img/logo.png" alt="ORVEX Media"></a>
+<a href="index.html"><span class="lg"><img src="assets/img/logo.png" alt="ORVEX Media" onerror="this.parentNode.classList.add('tx');this.remove()"><span class="lt">ORVEX Media</span></span></a>
 <ul id="mn"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a class="on" href="pricing.html">Our Pricing Plan</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li></ul>
 <div class="nr"><a class="ph" href="tel:+94779550171"><i class="fa fa-phone"></i>+94 77 955 0171</a><a class="btn" href="contact.html">Get a Quote</a><button class="tg" id="tg" aria-label="Menu" aria-expanded="false"><i class="fa fa-bars"></i></button></div>
 </div></header>
@@ -110,7 +111,7 @@ footer img{height:42px;margin-bottom:16px}footer h4{color:#fff;margin-bottom:18p
 <div class="cu" data-r><div><h3>Need a custom package?</h3><p>Want more reels, another platform or a different mix of services? Tell us what you need and we will build a plan around your goals and budget.</p></div><div class="cb2"><a class="btn" href="contact.html?plan=Custom">Customize My Package</a><a class="btn o" href="https://wa.me/94779550171?text=Hi%20ORVEX%20Media%2C%20I%27d%20like%20to%20customize%20a%20package." target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp</a><a class="btn o" href="tel:+94779550171"><i class="fa fa-phone"></i> Call Us</a></div></div>
 </div></section>
 
-<section class="sec lg"><div class="w ctr" data-r><h2>Brands That Trust Us</h2><div class="lr"><img src="assets/img/partner/1.png" alt="" loading="lazy"><img src="assets/img/partner/2.png" alt="" loading="lazy"><img src="assets/img/partner/3.png" alt="" loading="lazy"><img src="assets/img/partner/4.png" alt="" loading="lazy"><img src="assets/img/partner/5.png" alt="" loading="lazy"><img src="assets/img/partner/6.png" alt="" loading="lazy"></div></div></section>
+<section class="sec"><div class="w ctr" data-r><h2>Brands That Trust Us</h2><div class="lr" aria-label="Partner brands"><div class="lr-track"><div class="lr-group"><img src="assets/img/partner/IMG_1648.PNG" alt="Partner brand logo" loading="lazy"></div><div class="lr-group" aria-hidden="true"><img src="assets/img/partner/IMG_1648.PNG" alt="" loading="lazy"></div></div></div></div></section>
 <section class="sec why"><div class="w ctr" data-r>
 <h2>What Our Clients Say</h2>
 <div class="rt"><b>5.0</b><span class="stars">★★★★★</span><span style="color:var(--mu);font-size:14px">Google reviews</span></div>
@@ -124,7 +125,7 @@ footer img{height:42px;margin-bottom:16px}footer h4{color:#fff;margin-bottom:18p
 <div class="bs"><a class="btn" href="contact.html">Request a Demo</a><a class="btn o" href="contact.html">Contact Us</a><a class="btn wa" href="https://wa.me/94779550171" target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp Us</a></div></section>
 
 <footer><div class="w"><div class="fg">
-<div><img src="assets/img/logo.png" alt="ORVEX Media"><p>Defy the Ordinary. Define the Digital. ORVEX Media is a digital media agency helping brands stand out online.</p>
+<div><span class="lg"><img src="assets/img/logo.png" alt="ORVEX Media" onerror="this.parentNode.classList.add('tx');this.remove()"><span class="lt">ORVEX Media</span></span><p>Defy the Ordinary. Define the Digital. ORVEX Media is a digital media agency helping brands stand out online.</p>
 <div class="sc"><a href="#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"></i></a><a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a><a href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 448 512" width="15" height="15" fill="currentColor"><path d="M448 209.9a210.1 210.1 0 0 1-122.8-39.3v178.8A162.6 162.6 0 1 1 185 188.3v89.9a74.6 74.6 0 1 0 52.2 71.2V0h88a121 121 0 0 0 1.9 22.2 122.2 122.2 0 0 0 53.9 80.2 121.4 121.4 0 0 0 67 20.1z"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a></div></div>
 <div><h4>Our Services</h4><ul id="fs"></ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About ORVEX</a></li><li><a href="portfolio.html">Our Work</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>

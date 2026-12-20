@@ -169,9 +169,30 @@
   };
 
   R.partners = function () {
-    var imgs = "";
-    for (var i = 1; i <= 6; i++) imgs += '<img src="assets/img/partner/' + i + '.png" alt="" loading="lazy">';
-    return '<section class="sec lg"><div class="w ctr" data-r><h2>Brands That Trust Us</h2><div class="lr">' + imgs + "</div></div></section>";
+    return '<section class="sec lg" hidden><div class="w ctr" data-r><h2>Brands That Trust Us</h2><div class="lr" aria-label="Partner brands"></div></div></section>';
+  };
+  R.partners.init = function (root) {
+    var section = root.closest("section"), row = root.querySelector(".lr");
+    fetch("assets/img/partner/", { credentials: "same-origin" }).then(function (response) {
+      if (!response.ok) throw new Error("Partner directory unavailable");
+      return response.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var files = [].map.call(doc.querySelectorAll("a[href]"), function (link) {
+        try { return decodeURIComponent(new URL(link.href, location.href).pathname.split("/").pop()); }
+        catch (_) { return ""; }
+      }).filter(function (name, index, all) {
+        return /^.+\.(?:jpe?g|png|gif|webp|avif|svg)$/i.test(name) && all.indexOf(name) === index;
+      }).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); });
+      if (!files.length) return;
+      row.innerHTML = files.map(function (name) {
+        var src = "assets/img/partner/" + encodeURIComponent(name).replace(/%2F/gi, "/");
+        return '<img src="' + esc(src) + '" alt="Partner brand logo" loading="lazy">';
+      }).join("");
+      var originals = row.innerHTML;
+      row.innerHTML = '<div class="lr-track"><div class="lr-group">' + originals + '</div><div class="lr-group" aria-hidden="true">' + originals + '</div></div>';
+      section.hidden = false;
+    }).catch(function () { section.hidden = true; });
   };
 
   R.contact = function (el) {
