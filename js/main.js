@@ -10,15 +10,23 @@
   $$("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
 
   /* Header: solid background on scroll, mobile menu */
-  var hd = $("#hd"), mn = $("#mn"), tg = $("#tg"), top = document.createElement("button");
+  var hd, mn, tg, top = document.createElement("button");
   function setMenu(open) {
+    hd = $("#hd"); mn = $("#mn"); tg = $("#tg");
+    if (!hd || !mn || !tg) return;
     mn.classList.toggle("open", open);
     hd.classList.toggle("menu-open", open);
     tg.setAttribute("aria-expanded", open);
     tg.firstElementChild.className = "fa " + (open ? "fa-times" : "fa-bars");
   }
-  tg.addEventListener("click", function () { setMenu(!mn.classList.contains("open")); });
-  mn.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  function bindHeader() {
+    hd = $("#hd"); mn = $("#mn"); tg = $("#tg");
+    if (!tg || tg.dataset.bound) return;
+    tg.dataset.bound = "true";
+    tg.addEventListener("click", function () { setMenu(!$("#mn").classList.contains("open")); });
+    mn.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  }
+  bindHeader();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   window.addEventListener("resize", function () { if (innerWidth > 1080) setMenu(false); });
 
@@ -29,7 +37,8 @@
   document.body.appendChild(top);
 
   function onScroll() {
-    hd.classList.toggle("s", scrollY > 40);
+    hd = $("#hd");
+    if (hd) hd.classList.toggle("s", scrollY > 40);
     top.classList.toggle("show", scrollY > 700);
   }
   onScroll();
@@ -43,10 +52,13 @@
     var row = img.closest(".lr");
     if (row && $$("img", row).every(function (i) { return i.classList.contains("is-missing"); })) row.closest("section").hidden = true;
   }
-  $$("img").forEach(function (img) {
+  function bindImages(root) { $$("img", root || document).forEach(function (img) {
+    if (img.dataset.errorBound) return;
+    img.dataset.errorBound = "true";
     if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) missing(img);
     else img.addEventListener("error", function () { missing(img); }, { once: true });
-  });
+  }); }
+  bindImages();
 
   /* Scroll reveal (staggered inside grids) and animated counters */
   function count(el) {
@@ -62,10 +74,10 @@
   $$(".grid,.pf").forEach(function (g) {
     $$(":scope > [data-r]", g).forEach(function (c, i) { c.style.transitionDelay = i * 90 + "ms"; });
   });
-  var targets = $$("[data-r]");
+  var targets = $$("[data-r]"), io;
   if ("IntersectionObserver" in window) {
     $$("[data-n]").forEach(function (e) { e.textContent = "0"; });
-    var io = new IntersectionObserver(function (entries) {
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (x) {
         if (!x.isIntersecting) return;
         var el = x.target;
@@ -75,7 +87,7 @@
         io.unobserve(el);
       });
     }, { threshold: 0.12 });
-    targets.forEach(function (e) { io.observe(e); });
+    targets.forEach(function (e) { e.dataset.observed = "true"; io.observe(e); });
   } else {
     targets.forEach(function (e) { e.classList.add("in"); });
   }
@@ -111,7 +123,9 @@
     s.textContent = msg;
     s.className = "fs " + (ok ? "ok" : "err");
   }
-  $$("form[data-form]").forEach(function (form) {
+  function bindForms(root) { $$("form[data-form]", root || document).forEach(function (form) {
+    if (form.dataset.bound) return;
+    form.dataset.bound = "true";
     var kind = form.dataset.form, btn = $('button[type="submit"]', form);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -146,6 +160,20 @@
         say(form, "Your email app should open with the message ready to send. If it does not, write to us at " + C.email + ".", true);
       }
     });
+  }); }
+  bindForms();
+
+  /* CMS refreshes preserve source attributes and replace rendered roots asynchronously. */
+  document.addEventListener("orvex:components-updated", function () {
+    bindHeader();
+    $$("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
+    bindImages();
+    if (io) $$("[data-r]").forEach(function (e) {
+      if (e.dataset.observed || e.classList.contains("in")) return;
+      e.dataset.observed = "true";
+      io.observe(e);
+    });
+    bindForms();
   });
 
   /* Pre-fill the contact subject from ?plan= or ?service= (pricing and service cards) */

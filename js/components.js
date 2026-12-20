@@ -195,26 +195,16 @@
       if (!row.children.length) section.hidden = true;
       return;
     }
-    fetch("assets/img/partner/", { credentials: "same-origin" }).then(function (response) {
-      if (!response.ok) throw new Error("Partner directory unavailable");
-      return response.text();
-    }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, "text/html");
-      var files = [].map.call(doc.querySelectorAll("a[href]"), function (link) {
-        try { return decodeURIComponent(new URL(link.href, location.href).pathname.split("/").pop()); }
-        catch (_) { return ""; }
-      }).filter(function (name, index, all) {
-        return /^.+\.(?:jpe?g|png|gif|webp|avif|svg)$/i.test(name) && all.indexOf(name) === index;
-      }).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); });
-      if (!files.length) return;
-      row.innerHTML = files.map(function (name) {
-        var src = "assets/img/partner/" + encodeURIComponent(name).replace(/%2F/gi, "/");
-        return '<img src="' + esc(src) + '" alt="Partner brand logo" loading="lazy">';
-      }).join("");
-      var originals = row.innerHTML;
-      row.innerHTML = '<div class="lr-track"><div class="lr-group">' + originals + '</div><div class="lr-group" aria-hidden="true">' + originals + '</div></div>';
-      section.hidden = false;
-    }).catch(function () { section.hidden = true; });
+    /* Static hosts commonly disable directory indexes, so use the bundled asset manifest. */
+    var files = ["IMG_1648.PNG", "482202040_963537319253861_6918995000391014202_n.png", "Ordnance Rhythm Night 2026 - Title PNG.png", "star_gate_events_logo.png", "TCN.png", "IMG_8107.png"];
+    if (!files.length) return;
+    row.innerHTML = files.map(function (name) {
+      var src = "assets/img/partner/" + encodeURIComponent(name).replace(/%2F/gi, "/");
+      return '<img src="' + esc(src) + '" alt="Partner brand logo" loading="lazy">';
+    }).join("");
+    var originals = row.innerHTML;
+    row.innerHTML = '<div class="lr-track"><div class="lr-group">' + originals + '</div><div class="lr-group" aria-hidden="true">' + originals + '</div></div>';
+    section.hidden = false;
   };
 
   R.contact = function (el) {
@@ -282,24 +272,47 @@
   };
 
   /* ---------- Mount ---------- */
+  var mounted = {};
   function mount() { document.querySelectorAll("[data-component]").forEach(function (el) {
     var name = el.dataset.component, fn = R[name];
     if (!fn) return;
+    var source = el.cloneNode(false);
     el.insertAdjacentHTML("afterend", fn(el));
     var root = el.nextElementSibling;
     el.remove();
+    (mounted[name] || (mounted[name] = [])).push({root:root, source:source});
     if (fn.init) fn.init(root);
   }); }
+  function refresh(name) {
+    (mounted[name] || []).forEach(function (record) {
+      var oldRoot = record.root;
+      if (!oldRoot.parentNode) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = R[name](record.source);
+      var nextRoot = holder.firstElementChild;
+      oldRoot.parentNode.replaceChild(nextRoot, oldRoot);
+      record.root = nextRoot;
+      if (R[name].init) R[name].init(nextRoot);
+    });
+  }
+  /* Render bundled content before the CMS request so shared behaviour can bind reliably. */
+  mount();
   /* When served by the CMS backend, database records override the bundled fallback content. */
   fetch("/api/public/content", {credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("API unavailable");return r.json();}).then(function(d){
-    if(d.services&&d.services.length) SERVICES=d.services.filter(function(x){return x.visible!==false;}).map(function(x){return [x.icon||"circle",x.name,x.summary,x.gradient||"#ff5a3c,#c026d3",x.description||x.summary,x.deliverables||[],x.benefit||""];});
-    if(d.testimonials&&d.testimonials.length) TESTIMONIALS=d.testimonials.filter(function(x){return x.visible!==false;}).map(function(x){return {name:x.name,business:x.company,quote:x.review,rating:x.rating||5,lang:x.language};});
-    if(d.posts&&d.posts.length) POSTS=d.posts.filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image];});
-    if(d.portfolio&&d.portfolio.length) WORKS=d.portfolio.filter(function(x){return x.visible!==false;}).map(function(x){return [x.category||"",x.title,x.image,x.url,x.featured];});
+    var changed = [];
+    var services=(d.services||[]).filter(function(x){return x.visible!==false;}).map(function(x){return [x.icon||"circle",x.name,x.summary,x.gradient||"#ff5a3c,#c026d3",x.description||x.summary,x.deliverables||[],x.benefit||""];});
+    var testimonials=(d.testimonials||[]).filter(function(x){return x.visible!==false;}).map(function(x){return {name:x.name,business:x.company,quote:x.review,rating:x.rating||5,lang:x.language};});
+    var posts=(d.posts||[]).filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image];});
+    var works=(d.portfolio||[]).filter(function(x){return x.visible!==false;}).map(function(x){return [x.category||"",x.title,x.image,x.url,x.featured];});
+    if(services.length){SERVICES=services;changed.push("services","service-details","footer");}
+    if(testimonials.length){TESTIMONIALS=testimonials;changed.push("testimonials");}
+    if(posts.length){POSTS=posts;changed.push("blog");}
+    if(works.length){WORKS=works;changed.push("portfolio");}
     window.ORVEX_CONTENT=d;
     var home=d.content&&d.content.find(function(x){return x.key==="homepage";});
     if(home){var aboutTitle=document.querySelector(".wg h2");if(aboutTitle&&home.about_title)aboutTitle.textContent=home.about_title;var aboutText=document.querySelector(".wg .lead");if(aboutText&&home.about_text)aboutText.textContent=home.about_text;var stats=document.querySelectorAll(".st>div");(home.stats||[]).forEach(function(s,i){if(stats[i]){var n=stats[i].querySelector("b"),l=stats[i].querySelector("span");if(n)n.textContent=String(s.value)+(s.suffix||"+");if(l)l.textContent=s.label;}});}
-    var setting=d.settings&&d.settings[0];if(setting){C.brand=setting.brand||C.brand;C.tagline=setting.tagline||C.tagline;C.phone=setting.phone||C.phone;C.phoneDisplay=setting.phoneDisplay||C.phoneDisplay;C.whatsapp=setting.whatsapp||C.whatsapp;C.email=setting.email||C.email;C.social=setting.social||C.social;}
-    mount();
-  }).catch(function(){mount();});
+    var setting=d.settings&&d.settings[0];if(setting){C.brand=setting.brand||C.brand;C.tagline=setting.tagline||C.tagline;C.phone=setting.phone||C.phone;C.phoneDisplay=setting.phoneDisplay||C.phoneDisplay;C.whatsapp=setting.whatsapp||C.whatsapp;C.email=setting.email||C.email;C.social=setting.social||C.social;changed.push("header","footer","contact","contact-cards","cta");}
+    changed.filter(function(name,index,all){return all.indexOf(name)===index;}).forEach(refresh);
+    if (changed.length) document.dispatchEvent(new CustomEvent("orvex:components-updated"));
+  }).catch(function(){});
 })();

@@ -75,7 +75,7 @@
 
 <div data-component="testimonials"></div>
 
-<section class="sec"><div class="w ctr" data-r><h2>Frequently Asked Questions</h2><div class="fq" id="fq"></div></div></section>
+<section class="sec" id="faq"><div class="w ctr" data-r><h2>Frequently Asked Questions</h2><div class="fq" id="fq"></div></div></section>
 
 <div data-component="cta" data-title="Let’s collaborate with our experts."></div>
 </main>
@@ -103,7 +103,7 @@ function render(yearly){
 }
 render(false);
 $('sw').onclick=function(){var y=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',y);render(y)};
-fetch('/api/public/content').then(function(r){if(!r.ok)throw Error('CMS unavailable');return r.json()}).then(function(data){if(!data.pricing||!data.pricing.length)return;P=data.pricing.filter(function(p){return p.visible!==false}).map(function(p){return [p.name,p.monthly,p.description,(p.features||[]).map(function(f){return Array.isArray(f)?f:[f,'Included']}),p.featured?1:0,p.yearly,p.discount]});render($('sw').getAttribute('aria-pressed')==='true')}).catch(function(){});
+fetch('/api/public/content').then(function(r){if(!r.ok)throw Error('CMS unavailable');return r.json()}).then(function(data){var plans=(data.pricing||[]).filter(function(p){return p.visible!==false}).map(function(p){return [p.name,p.monthly,p.description,(p.features||[]).map(function(f){return Array.isArray(f)?f:[f,'Included']}),p.featured?1:0,p.yearly,p.discount]});if(!plans.length)return;P=plans;render($('sw').getAttribute('aria-pressed')==='true')}).catch(function(){});
 
 var F=[["Are there any setup fees or hidden charges?","No. The plan price covers the services listed. Ad spend is paid separately to the ad platform and you stay in control of it."],["Can I switch plans later?","Yes. You can upgrade or change your plan at any time. Contact us and we will arrange it."],["How does yearly billing work?","Choose yearly and you pay for twelve months upfront with a 30% discount compared with paying monthly."],["Is there a minimum contract period?","Monthly plans can be cancelled with notice before the next billing cycle. Contact us for details."],["Can you create a custom package?","Yes. If you need a mix of services, tell us your goals and we will prepare a custom quote."],["How do I get started?","Choose a plan or send us a message. We will schedule a short call, agree on goals and begin onboarding."]];
 $('fq').innerHTML=F.map(function(f,i){return '<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('');
