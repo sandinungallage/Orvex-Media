@@ -88,6 +88,8 @@ header.s,header.menu-open{background:linear-gradient(180deg,#000,#0b0b12);box-sh
 .sv h3{font-size:1.2rem;margin-bottom:10px}
 .sv p{color:var(--mu);font-size:15px;margin-bottom:20px}
 .more{font-weight:700;font-size:14px;color:var(--a)}
+.contact-cards .more{display:inline-block;cursor:pointer;transition:color .2s,opacity .2s}
+.contact-cards .more:hover,.contact-cards .more:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .more i{margin-left:6px;transition:transform .25s}
 .more:hover i{transform:translateX(6px)}
 

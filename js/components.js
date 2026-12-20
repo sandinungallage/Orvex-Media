@@ -229,7 +229,7 @@
     var card = function (grad, icon, h, p, href, label, ext) {
       return '<article class="sv" data-r><div class="ic" style="background:linear-gradient(135deg,' + grad + ')"><i class="fa fa-' + icon + '" aria-hidden="true"></i></div><h3>' + h + "</h3><p>" + p + '</p><a class="more" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a></article>";
     };
-    return '<div class="grid" style="margin-top:0">' +
+    return '<div class="grid contact-cards" style="margin-top:0">' +
       card("#ff5a3c,#ff9d3c", "phone", "Call Us", "Talk to our team about your project.", "tel:" + C.phone, C.phoneDisplay) +
       card("#1fa855,#00b4d8", "whatsapp", "WhatsApp", "Message us for a quick reply.", "https://wa.me/" + C.whatsapp, C.phoneDisplay, true) +
       card("#6d5dfc,#c026d3", "envelope", "Email Us", "Send us a message and we will reply soon.", "mailto:" + C.email, C.email) + "</div>";
