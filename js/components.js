@@ -17,12 +17,12 @@
   ];
 
   var SERVICES = [
-    ["paint-brush", "Graphic Design", "Create visually compelling designs that capture attention, communicate your brand and leave a lasting impression.", "#ff5a3c,#ff9d3c"],
-    ["comments", "Social Media Management", "Build your online presence through strategic content, consistent engagement and effective social media management.", "#c026d3,#ff5a3c"],
-    ["desktop", "Website Design & Development", "Transform your ideas into modern, responsive and user-friendly websites that drive business growth.", "#6d5dfc,#c026d3"],
-    ["video-camera", "Video Production", "Bring your brand’s story to life through engaging promotional videos, reels and creative visual content.", "#00b4d8,#6d5dfc"],
-    ["bullhorn", "Digital Marketing & Advertising", "Reach the right audience, increase brand awareness and drive conversions through strategic digital campaigns, SEO and paid advertising.", "#ff5a3c,#c026d3"],
-    ["camera", "Photography & Product Photography", "Showcase your products and brand through professional photography that captures attention and creates impact.", "#1fa855,#00b4d8"]
+    ["paint-brush", "Graphic Design", "Distinctive visuals that make your brand instantly recognizable.", "#ff5a3c,#ff9d3c", "Build a consistent visual identity and create polished campaign assets that earn attention across print and digital channels.", ["Brand identity and visual guidelines", "Social and campaign graphics", "Marketing collateral and presentation design"], "A clear, cohesive look helps customers recognize your business and trust every interaction."],
+    ["comments", "Social Media Management", "Strategic content and thoughtful community management.", "#c026d3,#ff5a3c", "We plan, create and manage platform-ready content around your audience, voice and business goals, then use performance insights to keep improving.", ["Channel strategy and content calendar", "Post design, copywriting and scheduling", "Community management and monthly reporting"], "Stay consistent, build stronger relationships and turn attention into meaningful enquiries."],
+    ["desktop", "Website Design & Development", "Responsive websites designed to turn visits into action.", "#6d5dfc,#c026d3", "From structure and interface design to development and launch, we build fast, accessible websites that clearly communicate your value.", ["Site structure and user experience design", "Responsive website development", "On-page SEO and launch support"], "Give customers a better first impression and make it easier to discover, understand and choose your business."],
+    ["video-camera", "Video Production", "Memorable video content made for modern audiences.", "#00b4d8,#6d5dfc", "We shape your story into engaging video, from concept and production through editing and delivery in the formats your channels need.", ["Creative concept and production planning", "Filming and professional editing", "Short-form and campaign-ready exports"], "Bring your message to life, hold attention and give your campaigns content people want to watch and share."],
+    ["bullhorn", "Digital Marketing & Advertising", "Targeted campaigns that grow reach and generate leads.", "#ff5a3c,#c026d3", "We combine audience research, search visibility and paid campaigns to reach the right people and improve results against clear objectives.", ["Campaign strategy and audience targeting", "Paid advertising setup and optimization", "SEO improvements and performance reporting"], "Make your marketing spend more accountable while creating a reliable path from discovery to conversion."],
+    ["camera", "Photography & Product Photography", "Professional imagery that makes your products shine.", "#1fa855,#00b4d8", "Create a strong library of brand and product photography with considered lighting, composition and edits tailored to your channels.", ["Product and brand photography", "Creative direction and shoot planning", "Edited, channel-ready image library"], "Show the quality of what you offer and give your website, store and social channels imagery that builds confidence."]
   ];
 
   var PLANS = [
@@ -93,7 +93,8 @@
     var social = Object.keys(SOCIAL_ICONS).filter(function (k) { return C.social[k]; }).map(function (k) {
       return '<a href="' + esc(C.social[k]) + '" target="_blank" rel="noopener" aria-label="' + k.charAt(0).toUpperCase() + k.slice(1) + '">' + SOCIAL_ICONS[k] + "</a>";
     }).join("");
-    var svc = SERVICES.map(function (s) { return '<li><a href="service.html#services">' + s[1] + "</a></li>"; }).join("");
+    var serviceSlugs = ["graphic-design", "social-media", "web-design", "video-production", "digital-marketing", "photography"];
+    var svc = SERVICES.map(function (s, i) { return '<li><a href="service.html#' + serviceSlugs[i] + '">' + s[1] + "</a></li>"; }).join("");
     return '<footer><div class="w"><div class="fg">' +
       "<div>" + logo + "<p>" + C.tagline + " " + C.brand + " is a digital media agency helping brands stand out online.</p>" +
       (social ? '<div class="sc">' + social + "</div>" : "") + "</div>" +
@@ -116,11 +117,18 @@
 
   R.services = function (el) {
     var enquire = el.dataset.link === "enquire";
-    return '<div class="grid">' + SERVICES.map(function (s) {
-      var href = enquire ? "contact.html?service=" + encodeURIComponent(s[1]) : "service.html#services";
+    return '<div class="grid service-cards">' + SERVICES.map(function (s, i) {
+      var href = enquire ? "contact.html?service=" + encodeURIComponent(s[1]) : "service.html#" + ["graphic-design", "social-media", "web-design", "video-production", "digital-marketing", "photography"][i];
       return '<article class="sv" data-r><div class="ic" style="background:linear-gradient(135deg,' + s[3] + ')"><i class="fa fa-' + s[0] + '" aria-hidden="true"></i></div>' +
         "<h3>" + s[1] + "</h3><p>" + s[2] + '</p><a class="more" href="' + href + '">' + (enquire ? "Enquire Now" : "More Details") + ' <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></article>';
     }).join("") + "</div>";
+  };
+
+  R["service-details"] = function () {
+    var slugs = ["graphic-design", "social-media", "web-design", "video-production", "digital-marketing", "photography"];
+    return '<div class="service-details">' + SERVICES.map(function (s, i) {
+      return '<article class="service-detail" id="' + slugs[i] + '" data-r><div class="service-detail-icon" style="background:linear-gradient(135deg,' + s[3] + ')"><i class="fa fa-' + s[0] + '" aria-hidden="true"></i></div><div class="service-detail-copy"><p class="eyebrow">ORVEX SERVICES · 0' + (i + 1) + '</p><h2>' + s[1] + '</h2><p class="lead">' + s[4] + '</p><div class="service-detail-lower"><div><h3>What we deliver</h3><ul>' + s[5].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="service-benefit"><h3>Why it matters</h3><p>' + s[6] + '</p><a class="btn o" href="contact.html?service=' + encodeURIComponent(s[1]) + '">Discuss this service <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></div></div></article>';
+    }).join('') + '</div>';
   };
 
   R.pricing = function () {
