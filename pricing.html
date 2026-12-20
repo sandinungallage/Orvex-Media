@@ -92,17 +92,18 @@ var P=[
 ];
 function render(yearly){
   $('pg').innerHTML=P.map(function(p){
-    var m=p[1],v=yearly?Math.round(m*12*.7):m;
+    var m=p[1],v=yearly?(p[5]||Math.round(m*12*(1-(p[6]||30)/100))):m;
     return '<div class="pc'+(p[4]?' best':'')+'">'+(p[4]?'<span class="bd">Best Choice</span>':'')+
       '<h3>'+p[0]+'</h3><p>'+p[2]+'</p>'+
       '<div class="pr"><span class="cur">Rs.</span> '+v.toLocaleString('en-US')+' <small>/ '+(yearly?'Yearly':'Monthly')+'</small></div>'+
-      '<div class="yn">'+(yearly?'Rs. '+Math.round(m*.7).toLocaleString('en-US')+' a month, 30% off':'')+'</div>'+
+      '<div class="yn">'+(yearly?'Rs. '+Math.round(v/12).toLocaleString('en-US')+' a month, '+(p[6]||30)+'% off':'')+'</div>'+
       '<ul class="dl">'+p[3].map(function(f){var n=f[1]==='Not included';return '<li'+(n?' class="no"':'')+'><span>'+f[0]+'</span><b>'+f[1]+'</b></li>'}).join('')+'</ul>'+
       '<a class="btn'+(p[4]?'':' o')+'" href="contact.html?plan='+encodeURIComponent(p[0])+'">Choose '+p[0].replace('ORVEX ','')+'</a></div>';
   }).join('');
 }
 render(false);
 $('sw').onclick=function(){var y=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',y);render(y)};
+fetch('/api/public/content').then(function(r){if(!r.ok)throw Error('CMS unavailable');return r.json()}).then(function(data){if(!data.pricing||!data.pricing.length)return;P=data.pricing.filter(function(p){return p.visible!==false}).map(function(p){return [p.name,p.monthly,p.description,(p.features||[]).map(function(f){return Array.isArray(f)?f:[f,'Included']}),p.featured?1:0,p.yearly,p.discount]});render($('sw').getAttribute('aria-pressed')==='true')}).catch(function(){});
 
 var F=[["Are there any setup fees or hidden charges?","No. The plan price covers the services listed. Ad spend is paid separately to the ad platform and you stay in control of it."],["Can I switch plans later?","Yes. You can upgrade or change your plan at any time. Contact us and we will arrange it."],["How does yearly billing work?","Choose yearly and you pay for twelve months upfront with a 30% discount compared with paying monthly."],["Is there a minimum contract period?","Monthly plans can be cancelled with notice before the next billing cycle. Contact us for details."],["Can you create a custom package?","Yes. If you need a mix of services, tell us your goals and we will prepare a custom quote."],["How do I get started?","Choose a plan or send us a message. We will schedule a short call, agree on goals and begin onboarding."]];
 $('fq').innerHTML=F.map(function(f,i){return '<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('');

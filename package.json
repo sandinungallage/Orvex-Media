@@ -4,6 +4,16 @@
   "description": "ORVEX Media - Defy the Ordinary. Define the Digital.",
   "private": true,
   "scripts": {
-    "start": "npx --yes serve . -l 3000"
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
   }
 }

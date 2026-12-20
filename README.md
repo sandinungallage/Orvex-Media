@@ -1,11 +1,11 @@
 # ORVEX Media website
 
-Static website (HTML, CSS, vanilla JavaScript). No build step and no frameworks.
+ORVEX Media public website with a same-origin Express and SQLite CMS. Public pages remain vanilla HTML/CSS/JavaScript and keep their existing layout.
 
 ## Run it
-- **Quickest:** open `index.html` in a browser.
-- **Local server (recommended):** `npm start` (serves on http://localhost:3000), or `python3 -m http.server 8000`.
-- **Deploy:** upload the folder as-is to any static host (Netlify, Vercel, GitHub Pages, cPanel, ...).
+- Install Node.js 18+, run `npm install`, then configure `ORVEX_ADMIN_EMAIL` and `ORVEX_ADMIN_PASSWORD` (at least 12 characters) in the server environment.
+- Run `npm start`; open the website at http://localhost:3000 and the CMS at http://localhost:3000/admin. The first startup creates the Super Admin account and SQLite database at `data/orvex.sqlite`.
+- Back up the SQLite database regularly. Super Admins can download a database backup from `/api/admin/backup` after signing in.
 
 ## Structure
 ```
@@ -34,6 +34,10 @@ The “Brands That Trust Us” section reads image filenames from the `assets/im
 directory listing, so newly added JPG, PNG, GIF, WebP, AVIF or SVG files appear automatically
 when the host serves directory indexes. If your static host disables directory listings, it
 must be configured to expose that folder listing for automatic discovery to work.
+
+## CMS
+
+Through the backend, services, pricing, testimonials, blog cards, portfolio cards, homepage stats, contact forms and newsletter signups use persistent database records. Static-file previews keep their bundled fallback content. Contact forms and newsletter subscriptions are stored in SQLite. The CMS has a starter Super Admin login, role field, password change, enquiry management, CSV export and database backup. Use HTTPS, strong environment secrets and a reverse proxy in production.
 
 ## Forms
 By default forms open the visitor's email app addressed to the address in `js/config.js`.

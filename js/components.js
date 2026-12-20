@@ -38,7 +38,8 @@
     { business: "Natural Prasanna Products", rating: 4, name: "Shantha Udugala", quote: "අපගේ නිෂ්පාදන වැඩි පිරිසක් අතරට ගෙන යාමට සහ ආයතනික සන්නාම ගොඩනැගීමට ORVEX කණ්ඩායම ලබාදුන් සහයෝගය ඉතා වටිනවා. නිර්මාණාත්මක රූප සහ විඩියෝ නිර්මාණය පිළිබඳව මෙන්ම සමාජ මාධ්‍ය කළමනාකරණය පිළිබඳව අපි ඉතා සතුටු වෙනවා.", lang: "si" },
     { business: "Mathematics Tutor (O/L)", rating: 5, name: "Teshan Padmasanka", quote: "ORVEX helped me establish a more professional online presence for my mathematics classes. Their creative designs and attention to detail made promoting my classes much easier." },
     { business: "Star Gate Events", rating: 3, name: "Kalana Sanka", quote: "Working with ORVEX has been a great experience. Their creative approach, commitment and understanding of event promotions bring fresh ideas and value to our projects." },
-    { business: "Rusiri Pattern", rating: 5, name: "Nilmini Ukwatte", quote: "ORVEX brings creativity and professionalism together. Their attention to our requirements and dedication to delivering quality work make them a valuable digital partner." }
+    { business: "Rusiri Pattern", rating: 5, name: "Nilmini Ukwatte", quote: "ORVEX brings creativity and professionalism together. Their attention to our requirements and dedication to delivering quality work make them a valuable digital partner." },
+    { business: "Cherry Petals", rating: 5, name: "U.P. Udawaththa", quote: "ORVEX brought our online store to life with a beautifully designed e-commerce website. Customers can easily explore products and purchase directly through our website. We’re extremely happy with the result!" }
   ];
 
   var POSTS = [
@@ -188,6 +189,12 @@
   };
   R.partners.init = function (root) {
     var section = root.closest("section"), row = root.querySelector(".lr");
+    var managed = window.ORVEX_CONTENT && window.ORVEX_CONTENT.partners;
+    if (managed && managed.length) {
+      row.innerHTML = managed.filter(function (p) { return p.visible !== false && p.image; }).map(function (p) { return '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">'; }).join("");
+      if (!row.children.length) section.hidden = true;
+      return;
+    }
     fetch("assets/img/partner/", { credentials: "same-origin" }).then(function (response) {
       if (!response.ok) throw new Error("Partner directory unavailable");
       return response.text();
@@ -238,7 +245,7 @@
   R.blog = function (el) {
     var n = +el.dataset.limit || POSTS.length;
     return '<div class="grid bl">' + POSTS.slice(0, n).map(function (b, i) {
-      return '<article class="sv" data-r><img src="assets/img/blog/' + (i + 1) + '.jpg" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + b[1] + " | " + b[2] + '</div>' +
+      return '<article class="sv" data-r><img src="' + esc(b[4] || ('assets/img/blog/' + (i + 1) + '.jpg')) + '" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + b[1] + " | " + b[2] + '</div>' +
         '<h3><a href="blog_single.html">' + b[0] + "</a></h3><p>" + b[3] + '</p><a class="more" href="blog_single.html">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></article>';
     }).join("") + "</div>";
   };
@@ -247,7 +254,7 @@
     return '<div class="pfw"><div class="fl" role="group" aria-label="Filter projects">' + FILTERS.map(function (f, i) {
       return '<button type="button" class="' + (i ? "" : "on") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
     }).join("") + '</div><div class="pf">' + WORKS.map(function (w, i) {
-      return '<div class="pi" data-t="' + w[0] + '"><img src="assets/img/portfolio/' + (i + 1) + '.jpg" alt="' + C.brand + " " + w[1] + '" loading="lazy" width="640" height="480"><button type="button" aria-label="View project ' + (i + 1) + '">View Project</button></div>';
+      return '<div class="pi" data-t="' + esc(w[0]) + '"><img src="' + esc(w[2] || ('assets/img/portfolio/' + (i + 1) + '.jpg')) + '" alt="' + C.brand + " " + esc(w[1]) + '" loading="lazy" width="640" height="480"><button type="button" aria-label="View project ' + (i + 1) + '">View Project</button></div>';
     }).join("") + '</div><div class="lb" role="dialog" aria-modal="true" aria-label="Project preview"><button type="button" aria-label="Close preview">&times;</button><img alt=""></div></div>';
   };
   R.portfolio.init = function (root) {
@@ -275,12 +282,24 @@
   };
 
   /* ---------- Mount ---------- */
-  document.querySelectorAll("[data-component]").forEach(function (el) {
+  function mount() { document.querySelectorAll("[data-component]").forEach(function (el) {
     var name = el.dataset.component, fn = R[name];
     if (!fn) return;
     el.insertAdjacentHTML("afterend", fn(el));
     var root = el.nextElementSibling;
     el.remove();
     if (fn.init) fn.init(root);
-  });
+  }); }
+  /* When served by the CMS backend, database records override the bundled fallback content. */
+  fetch("/api/public/content", {credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("API unavailable");return r.json();}).then(function(d){
+    if(d.services&&d.services.length) SERVICES=d.services.filter(function(x){return x.visible!==false;}).map(function(x){return [x.icon||"circle",x.name,x.summary,x.gradient||"#ff5a3c,#c026d3",x.description||x.summary,x.deliverables||[],x.benefit||""];});
+    if(d.testimonials&&d.testimonials.length) TESTIMONIALS=d.testimonials.filter(function(x){return x.visible!==false;}).map(function(x){return {name:x.name,business:x.company,quote:x.review,rating:x.rating||5,lang:x.language};});
+    if(d.posts&&d.posts.length) POSTS=d.posts.filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image];});
+    if(d.portfolio&&d.portfolio.length) WORKS=d.portfolio.filter(function(x){return x.visible!==false;}).map(function(x){return [x.category||"",x.title,x.image,x.url,x.featured];});
+    window.ORVEX_CONTENT=d;
+    var home=d.content&&d.content.find(function(x){return x.key==="homepage";});
+    if(home){var aboutTitle=document.querySelector(".wg h2");if(aboutTitle&&home.about_title)aboutTitle.textContent=home.about_title;var aboutText=document.querySelector(".wg .lead");if(aboutText&&home.about_text)aboutText.textContent=home.about_text;var stats=document.querySelectorAll(".st>div");(home.stats||[]).forEach(function(s,i){if(stats[i]){var n=stats[i].querySelector("b"),l=stats[i].querySelector("span");if(n)n.textContent=String(s.value)+(s.suffix||"+");if(l)l.textContent=s.label;}});}
+    var setting=d.settings&&d.settings[0];if(setting){C.brand=setting.brand||C.brand;C.tagline=setting.tagline||C.tagline;C.phone=setting.phone||C.phone;C.phoneDisplay=setting.phoneDisplay||C.phoneDisplay;C.whatsapp=setting.whatsapp||C.whatsapp;C.email=setting.email||C.email;C.social=setting.social||C.social;}
+    mount();
+  }).catch(function(){mount();});
 })();

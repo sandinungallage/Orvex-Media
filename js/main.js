@@ -123,6 +123,17 @@
       if (kind === "comment") d.subject = "Blog comment: " + d.subject;
       var done = kind === "newsletter" ? "Thanks for subscribing!" : "Thank you! Your message has been sent. We will get back to you soon.";
 
+      /* Same-origin CMS endpoint is authoritative when the site is served by server.js. */
+      if (location.protocol !== "file:") {
+        btn.disabled = true;
+        fetch(kind === "newsletter" ? "/api/newsletter" : "/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+          .then(function () { form.reset(); say(form, done, true); })
+          .catch(function (error) { say(form, error.message || ("Sorry, something went wrong. Please email " + C.email + "."), false); })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
+
       if (C.formEndpoint) {
         btn.disabled = true;
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })
