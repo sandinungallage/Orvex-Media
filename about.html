@@ -14,16 +14,31 @@
 <main id="main" class="about-page">
   <section class="about-hero">
     <div class="w about-hero-inner">
-      <p class="about-overline">ABOUT ORVEX</p>
       <div class="about-hero-grid">
         <div class="about-hero-copy" data-r>
-          <p class="eyebrow">A CREATIVE PARTNER FOR WHAT’S NEXT</p>
           <h1>Defy the<br><em>Ordinary.</em><br>Define the Digital.</h1>
           <p class="about-hero-desc">We are ORVEX Media, a creative digital and marketing agency helping businesses build distinctive brands, establish meaningful digital connections and move forward with confidence.</p>
           <p class="about-hero-desc about-hero-secondary">By combining creativity, strategy and technology, we transform ideas into impactful digital experiences that help businesses stand out in an ever-evolving digital world.</p>
           <a class="btn" href="service.html">Explore Our Services <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="about-orbit" aria-hidden="true"><div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div><div class="orbit-core"><span>O</span><small>MAKE<br>YOUR<br>MARK</small></div><span class="orbit-word orbit-word-top">IDEA</span><span class="orbit-word orbit-word-right">IMPACT</span><span class="orbit-word orbit-word-bottom">ORVEX®</span><span class="orbit-word orbit-word-left">NEXT</span><span class="orbit-spark">✳</span></div>
+        <div class="about-orbit" aria-label="ORVEX creative cycle: Idea, Impact, Next">
+          <svg class="orbit-art" viewBox="0 0 500 500" role="img" aria-hidden="true">
+            <defs>
+              <radialGradient id="orbit-halo"><stop stop-color="#c026d3" stop-opacity=".22"/><stop offset=".58" stop-color="#6d5dfc" stop-opacity=".09"/><stop offset="1" stop-color="#050507" stop-opacity="0"/></radialGradient>
+              <linearGradient id="orbit-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a55"/><stop offset=".5" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ff7865"/></linearGradient>
+              <linearGradient id="orbit-mark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff5a3c"/><stop offset=".52" stop-color="#c026d3"/><stop offset="1" stop-color="#8c7cff"/></linearGradient>
+              <filter id="orbit-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <circle cx="250" cy="250" r="210" fill="url(#orbit-halo)"/>
+            <circle class="orbit-dots" cx="250" cy="250" r="191" fill="none" stroke="#888793" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-ellipse"><ellipse cx="250" cy="250" rx="188" ry="104" fill="none" stroke="#ff5a3c" stroke-opacity=".18" stroke-width="8"/><ellipse cx="250" cy="250" rx="188" ry="104" fill="none" stroke="url(#orbit-orange)" stroke-width="1.7"/><circle cx="438" cy="250" r="3.2" fill="#ff795e" filter="url(#orbit-glow)"/></g>
+            <circle class="orbit-core-disc" cx="250" cy="250" r="75" fill="#0d0b12" stroke="#ffffff" stroke-opacity=".16"/>
+            <circle class="orbit-core-outline" cx="250" cy="250" r="75" fill="none" stroke="url(#orbit-mark)" stroke-opacity=".42"/>
+            <text class="orbit-logo-text" x="250" y="258" text-anchor="middle" fill="url(#orbit-mark)">ORVEX</text>
+            <text class="orbit-logo-tag" x="250" y="279" text-anchor="middle" fill="#a4a1ae">MAKE YOUR MARK</text>
+          </svg>
+          <span class="orbit-word orbit-word-top">IDEA</span><span class="orbit-word orbit-word-right">IMPACT</span><span class="orbit-word orbit-word-bottom">ORVEX®</span><span class="orbit-word orbit-word-left">NEXT</span><span class="orbit-spark">✳</span>
+        </div>
       </div>
       <div class="about-hero-foot"><span>INDEPENDENT BY NATURE. DISTINCTIVE BY DESIGN.</span><a href="#who">SCROLL TO DISCOVER <i class="fa fa-long-arrow-down" aria-hidden="true"></i></a></div>
     </div>

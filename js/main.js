@@ -80,6 +80,30 @@
     targets.forEach(function (e) { e.classList.add("in"); });
   }
 
+  /* The hero orbit responds softly to a pointer without shifting its layout. */
+  var orbit = $(".about-orbit");
+  if (orbit && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var orbitFrame = 0, orbitPoint = null;
+    function paintOrbit() {
+      orbitFrame = 0;
+      if (!orbitPoint) return;
+      var box = orbit.getBoundingClientRect();
+      var dx = (orbitPoint.x - box.left) / box.width - .5;
+      var dy = (orbitPoint.y - box.top) / box.height - .5;
+      orbit.style.setProperty("--tilt-x", (-dy * 5).toFixed(2) + "deg");
+      orbit.style.setProperty("--tilt-y", (dx * 5).toFixed(2) + "deg");
+    }
+    orbit.addEventListener("pointermove", function (e) {
+      orbitPoint = { x: e.clientX, y: e.clientY };
+      if (!orbitFrame) orbitFrame = requestAnimationFrame(paintOrbit);
+    });
+    orbit.addEventListener("pointerleave", function () {
+      orbitPoint = null;
+      orbit.style.setProperty("--tilt-x", "0deg");
+      orbit.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+
   /* Forms: contact, comment and newsletter share one handler */
   function say(form, msg, ok) {
     var s = $(".fs", form) || $(".fs", form.parentElement);
