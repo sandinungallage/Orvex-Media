@@ -35,10 +35,10 @@
   ];
 
   var TESTIMONIALS = [
-    ["Nimal Perera", "Owner, Jaffna Retail Co.", "Our online enquiries doubled within three months. The team explains every number in plain language."],
-    ["Aishwarya Kumar", "Marketing Head, Northern Foods", "Their video content gave our brand a look we never had before. Communication was always quick."],
-    ["Ravi Sinnathamby", "Founder, BuildRight", "We went from nowhere on Google to page one for our key searches. Highly recommended."],
-    ["Fathima Rizwan", "Director, Bloom Boutique", "Professional, creative and reliable. Our ad budget finally brings measurable sales."]
+    { business: "Natural Prasanna Products", rating: 4, name: "Shantha Udugala", quote: "අපගේ නිෂ්පාදන වැඩි පිරිසක් අතරට ගෙන යාමට සහ ආයතනික සන්නාම ගොඩනැගීමට ORVEX කණ්ඩායම ලබාදුන් සහයෝගය ඉතා වටිනවා. නිර්මාණාත්මක රූප සහ විඩියෝ නිර්මාණය පිළිබඳව මෙන්ම සමාජ මාධ්‍ය කළමනාකරණය පිළිබඳව අපි ඉතා සතුටු වෙනවා.", lang: "si" },
+    { business: "Mathematics Tutor (O/L)", rating: 5, name: "Teshan Padmasanka", quote: "ORVEX helped me establish a more professional online presence for my mathematics classes. Their creative designs and attention to detail made promoting my classes much easier." },
+    { business: "Star Gate Events", rating: 3, name: "Kalana Sanka", quote: "Working with ORVEX has been a great experience. Their creative approach, commitment and understanding of event promotions bring fresh ideas and value to our projects." },
+    { business: "Rusiri Pattern", rating: 5, name: "Nilmini Ukwatte", quote: "ORVEX brings creativity and professionalism together. Their attention to our requirements and dedication to delivering quality work make them a valuable digital partner." }
   ];
 
   var POSTS = [
@@ -160,11 +160,12 @@
 
   R.testimonials = function () {
     return '<section class="sec why"><div class="w ctr" data-r><h2>What Our Clients Say</h2>' +
-      '<div class="rt"><b>5.0</b><span class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</span><small>Google reviews</small></div>' +
+      '<p class="testimonial-intro">Trusted by businesses and creatives to bring their ideas to life.</p>' +
       '<div class="car" tabindex="0" aria-label="Client testimonials">' + TESTIMONIALS.map(function (t) {
-        return '<figure class="tc"><div class="stars" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</div><p>\u201C' + t[2] + "\u201D</p><h4>" + t[0] + "</h4><span>" + t[1] + "</span></figure>";
+        var stars = "\u2605".repeat(t.rating) + "\u2606".repeat(5 - t.rating);
+        return '<figure class="tc"><div class="tc-top"><span class="stars" role="img" aria-label="' + t.rating + ' out of 5 stars">' + stars + '</span></div><blockquote' + (t.lang ? ' lang="' + t.lang + '" class="si-quote"' : '') + '>“' + t.quote + '”</blockquote><figcaption><strong>' + t.name + '</strong><span class="tc-business">' + t.business + '</span></figcaption></figure>';
       }).join("") + "</div>" +
-      '<div class="cn"><button class="pv" aria-label="Previous testimonials"><i class="fa fa-angle-left" aria-hidden="true"></i></button><button class="nx" aria-label="Next testimonials"><i class="fa fa-angle-right" aria-hidden="true"></i></button></div></div></section>';
+      '<div class="cn"><span class="cn-label">More client stories</span><button class="pv" aria-label="Previous testimonials"><i class="fa fa-angle-left" aria-hidden="true"></i></button><button class="nx" aria-label="Next testimonials"><i class="fa fa-angle-right" aria-hidden="true"></i></button></div></div></section>';
   };
   R.testimonials.init = function (root) {
     var car = root.querySelector(".car");
@@ -174,6 +175,12 @@
     };
     root.querySelector(".nx").addEventListener("click", function () { step(1); });
     root.querySelector(".pv").addEventListener("click", function () { step(-1); });
+    car.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
   };
 
   R.partners = function () {

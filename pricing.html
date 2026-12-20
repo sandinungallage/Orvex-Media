@@ -73,12 +73,7 @@
 <div class="cb2"><a class="btn" href="contact.html?plan=Custom">Customize My Package</a><a class="btn o" href="https://wa.me/94779550171?text=Hi%20ORVEX%20Media%2C%20I%27d%20like%20to%20customize%20a%20package." target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> WhatsApp</a><a class="btn o" href="tel:+94779550171"><i class="fa fa-phone"></i> Call Us</a></div></div>
 </div></section>
 
-<section class="sec pricing-alt"><div class="w ctr" data-r>
-<h2>What Our Clients Say</h2>
-<div class="rt"><b>5.0</b><span class="stars">★★★★★</span><span style="color:var(--mu);font-size:14px">Google reviews</span></div>
-<div class="car" id="car"></div>
-<div class="cn"><button type="button" id="pv" aria-label="Previous"><i class="fa fa-angle-left"></i></button><button type="button" id="nx" aria-label="Next"><i class="fa fa-angle-right"></i></button></div>
-</div></section>
+<div data-component="testimonials"></div>
 
 <section class="sec"><div class="w ctr" data-r><h2>Frequently Asked Questions</h2><div class="fq" id="fq"></div></div></section>
 
@@ -108,11 +103,6 @@ function render(yearly){
 }
 render(false);
 $('sw').onclick=function(){var y=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',y);render(y)};
-
-var T=[["Nimal Perera","Owner, Jaffna Retail Co.","Our online enquiries doubled within three months. The team explains every number in plain language."],["Aishwarya Kumar","Marketing Head, Northern Foods","Their video content gave our brand a look we never had before. Communication was always quick."],["Ravi Sinnathamby","Founder, BuildRight","We went from nowhere on Google to page one for our key searches. Highly recommended."],["Fathima Rizwan","Director, Bloom Boutique","Professional, creative and reliable. Our ad budget finally brings measurable sales."]];
-$('car').innerHTML=T.map(function(t){return '<figure class="tc"><div class="stars">★★★★★</div><p>“'+t[2]+'”</p><h4>'+t[0]+'</h4><span>'+t[1]+'</span></figure>'}).join('');
-$('nx').onclick=function(){$('car').scrollBy({left:$('car').clientWidth/2,behavior:'smooth'})};
-$('pv').onclick=function(){$('car').scrollBy({left:-$('car').clientWidth/2,behavior:'smooth'})};
 
 var F=[["Are there any setup fees or hidden charges?","No. The plan price covers the services listed. Ad spend is paid separately to the ad platform and you stay in control of it."],["Can I switch plans later?","Yes. You can upgrade or change your plan at any time. Contact us and we will arrange it."],["How does yearly billing work?","Choose yearly and you pay for twelve months upfront with a 30% discount compared with paying monthly."],["Is there a minimum contract period?","Monthly plans can be cancelled with notice before the next billing cycle. Contact us for details."],["Can you create a custom package?","Yes. If you need a mix of services, tell us your goals and we will prepare a custom quote."],["How do I get started?","Choose a plan or send us a message. We will schedule a short call, agree on goals and begin onboarding."]];
 $('fq').innerHTML=F.map(function(f,i){return '<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('');
