@@ -96,7 +96,7 @@
     var serviceSlugs = ["graphic-design", "social-media", "web-design", "video-production", "digital-marketing", "photography"];
     var svc = SERVICES.map(function (s, i) { return '<li><a href="service.html#' + serviceSlugs[i] + '">' + s[1] + "</a></li>"; }).join("");
     return '<footer><div class="w"><div class="fg">' +
-      "<div>" + logo + "<p>" + C.tagline + " " + C.brand + " is a digital media agency helping brands stand out online.</p>" +
+      "<div>" + logo + "<p>" + C.tagline + (page === "about" ? "<br><br>We are a creative digital and marketing agency helping businesses build distinctive brands, create meaningful connections and grow in the digital world." : " " + C.brand + " is a digital media agency helping brands stand out online.") + "</p>" +
       (social ? '<div class="sc">' + social + "</div>" : "") + "</div>" +
       "<div><h4>Our Services</h4><ul>" + svc + "</ul></div>" +
       '<div><h4>Company</h4><ul><li><a href="about.html">About ORVEX</a></li><li><a href="index.html#portfolio">Our Work</a></li><li><a href="pricing.html#faq">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>' +
