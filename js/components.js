@@ -51,14 +51,27 @@
     ["SEO Basics Every Small Business Should Know", "November 12, 2026", "SEO", "The simple, practical steps that help customers find your business when they search online."]
   ];
 
+  var FILTERS = [["graphic-design", "Graphic Design"], ["social-media", "Social Media"], ["web-design", "Web Design"], ["video", "Video"], ["digital-marketing", "Digital Marketing"], ["photography", "Photography"]];
   var WORKS = [
-    ["web seo", "Web Design & SEO project"],
-    ["branding", "Branding project"],
-    ["web digital", "Web Design & Social project"],
-    ["digital seo", "Social & SEO project"],
-    ["web seo", "Web Design & SEO project"]
+    ["graphic-design", "Brand Identity & Visual System", "assets/img/portfolio/1.jpg"],
+    ["graphic-design", "Campaign Creative Suite", "assets/img/portfolio/2.jpg"],
+    ["graphic-design", "Packaging & Print Design", "assets/img/portfolio/3.jpg"],
+    ["social-media", "Social Content Campaign", "assets/img/portfolio/4.jpg"],
+    ["social-media", "Community Growth Campaign", "assets/img/portfolio/5.jpg"],
+    ["social-media", "Product Launch Socials", "assets/img/portfolio/1.jpg"],
+    ["web-design", "Responsive Business Website", "assets/img/portfolio/2.jpg"],
+    ["web-design", "E-commerce Website Design", "assets/img/portfolio/3.jpg"],
+    ["web-design", "Landing Page Experience", "assets/img/portfolio/4.jpg"],
+    ["video", "Brand Story Film", "assets/img/portfolio/5.jpg"],
+    ["video", "Product Video Campaign", "assets/img/portfolio/1.jpg"],
+    ["video", "Short-form Video Series", "assets/img/portfolio/2.jpg"],
+    ["digital-marketing", "Search & Lead Generation", "assets/img/portfolio/3.jpg"],
+    ["digital-marketing", "Paid Media Campaign", "assets/img/portfolio/4.jpg"],
+    ["digital-marketing", "Integrated Marketing Campaign", "assets/img/portfolio/5.jpg"],
+    ["photography", "Product Photography Collection", "assets/img/portfolio/1.jpg"],
+    ["photography", "Brand & Lifestyle Photography", "assets/img/portfolio/2.jpg"],
+    ["photography", "Editorial Photography Series", "assets/img/portfolio/3.jpg"]
   ];
-  var FILTERS = [["all", "All"], ["branding", "Branding"], ["web", "Web Design"], ["seo", "SEO"], ["digital", "Social & Video"]];
 
   var SOCIAL_ICONS = {
     facebook: '<i class="fa fa-facebook"></i>',
@@ -244,7 +257,7 @@
     return '<div class="pfw"><div class="fl" role="group" aria-label="Filter projects">' + FILTERS.map(function (f, i) {
       return '<button type="button" class="' + (i ? "" : "on") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
     }).join("") + '</div><div class="pf">' + WORKS.map(function (w, i) {
-      return '<div class="pi" data-t="' + esc(w[0]) + '"><img src="' + esc(w[2] || ('assets/img/portfolio/' + (i + 1) + '.jpg')) + '" alt="' + C.brand + " " + esc(w[1]) + '" loading="lazy" width="640" height="480"><button type="button" aria-label="View project ' + (i + 1) + '">View Project</button></div>';
+      return '<div class="pi" data-t="' + esc(w[0]) + '"><img src="' + esc(w[2] || ('assets/img/portfolio/' + (i % 5 + 1) + '.jpg')) + '" alt="' + C.brand + " " + esc(w[1]) + '" loading="lazy" width="640" height="480"><button type="button" aria-label="View project ' + (i + 1) + '">View Project</button></div>';
     }).join("") + '</div><div class="lb" role="dialog" aria-modal="true" aria-label="Project preview"><button type="button" aria-label="Close preview">&times;</button><img alt=""></div></div>';
   };
   R.portfolio.init = function (root) {
@@ -254,7 +267,7 @@
       if (!b) return;
       [].forEach.call(fl.children, function (x) { x.classList.toggle("on", x === b); });
       [].forEach.call(items, function (p) {
-        p.classList.toggle("hide", !(b.dataset.f === "all" || p.dataset.t.split(" ").indexOf(b.dataset.f) > -1));
+        p.classList.toggle("hide", p.dataset.t !== b.dataset.f);
       });
     });
     var lb = root.querySelector(".lb"), big = lb.querySelector("img"), last;
@@ -307,7 +320,6 @@
     if(services.length){SERVICES=services;changed.push("services","service-details","footer");}
     if(testimonials.length){TESTIMONIALS=testimonials;changed.push("testimonials");}
     if(posts.length){POSTS=posts;changed.push("blog");}
-    if(works.length){WORKS=works;changed.push("portfolio");}
     window.ORVEX_CONTENT=d;
     var home=d.content&&d.content.find(function(x){return x.key==="homepage";});
     if(home){var aboutTitle=document.querySelector(".wg h2");if(aboutTitle&&home.about_title)aboutTitle.textContent=home.about_title;var aboutText=document.querySelector(".wg .lead");if(aboutText&&home.about_text)aboutText.textContent=home.about_text;var stats=document.querySelectorAll(".st>div");(home.stats||[]).forEach(function(s,i){if(stats[i]){var n=stats[i].querySelector("b"),l=stats[i].querySelector("span");if(n)n.textContent=String(s.value)+(s.suffix||"+");if(l)l.textContent=s.label;}});}
