@@ -56,12 +56,12 @@
     ["graphic-design", "Brand Identity & Visual System", "assets/img/portfolio/1.jpg"],
     ["graphic-design", "Campaign Creative Suite", "assets/img/portfolio/2.jpg"],
     ["graphic-design", "Packaging & Print Design", "assets/img/portfolio/3.jpg"],
-    ["social-media", "Social Content Campaign", "assets/img/portfolio/4.jpg"],
-    ["social-media", "Community Growth Campaign", "assets/img/portfolio/5.jpg"],
-    ["social-media", "Product Launch Socials", "assets/img/portfolio/1.jpg"],
-    ["web-design", "Responsive Business Website", "assets/img/portfolio/2.jpg"],
+    ["social-media", "Social Content Campaign", "assets/img/portfolio/11.jpg"],
+    ["social-media", "Community Growth Campaign", "assets/img/portfolio/12.jpg"],
+    ["social-media", "Product Launch Socials", "assets/img/portfolio/13.jpg"],
+    ["web-design", "Responsive Business Website", "assets/img/portfolio/1.jpg"],
     ["web-design", "E-commerce Website Design", "assets/img/portfolio/3.jpg"],
-    ["web-design", "Landing Page Experience", "assets/img/portfolio/4.jpg"],
+    ["web-design", "Landing Page Experience", "assets/img/portfolio/5.jpg"],
     ["video", "Brand Story Film", "assets/img/portfolio/5.jpg"],
     ["video", "Product Video Campaign", "assets/img/portfolio/1.jpg"],
     ["video", "Short-form Video Series", "assets/img/portfolio/2.jpg"],
@@ -262,6 +262,12 @@
   };
   R.portfolio.init = function (root) {
     var fl = root.querySelector(".fl"), items = root.querySelectorAll(".pi");
+    var activeFilter = fl.querySelector("button.on") || fl.querySelector("button");
+    if (activeFilter) {
+      [].forEach.call(items, function (p) {
+        p.classList.toggle("hide", p.dataset.t !== activeFilter.dataset.f);
+      });
+    }
     fl.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
