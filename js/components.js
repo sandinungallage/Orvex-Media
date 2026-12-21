@@ -53,24 +53,24 @@
 
   var FILTERS = [["graphic-design", "Graphic Design"], ["social-media", "Social Media"], ["web-design", "Web Design"], ["video", "Video"], ["digital-marketing", "Digital Marketing"], ["photography", "Photography"]];
   var WORKS = [
-    ["graphic-design", "Brand Identity & Visual System", "assets/img/portfolio/1.jpg"],
-    ["graphic-design", "Campaign Creative Suite", "assets/img/portfolio/2.jpg"],
-    ["graphic-design", "Packaging & Print Design", "assets/img/portfolio/3.jpg"],
+    ["graphic-design", "Brand Identity & Visual System", "assets/img/portfolio/port bg.jpg"],
+    ["graphic-design", "Campaign Creative Suite", "assets/img/portfolio/port bg.jpg"],
+    ["graphic-design", "Packaging & Print Design", "assets/img/portfolio/port bg.jpg"],
     ["social-media", "Social Content Campaign", "assets/img/portfolio/11.jpg"],
     ["social-media", "Community Growth Campaign", "assets/img/portfolio/12.jpg"],
     ["social-media", "Product Launch Socials", "assets/img/portfolio/13.jpg"],
     ["web-design", "Responsive Business Website", "assets/img/portfolio/1.jpg"],
     ["web-design", "E-commerce Website Design", "assets/img/portfolio/3.jpg"],
     ["web-design", "Landing Page Experience", "assets/img/portfolio/5.jpg"],
-    ["video", "Brand Story Film", "assets/img/portfolio/5.jpg"],
-    ["video", "Product Video Campaign", "assets/img/portfolio/1.jpg"],
-    ["video", "Short-form Video Series", "assets/img/portfolio/2.jpg"],
-    ["digital-marketing", "Search & Lead Generation", "assets/img/portfolio/3.jpg"],
-    ["digital-marketing", "Paid Media Campaign", "assets/img/portfolio/4.jpg"],
-    ["digital-marketing", "Integrated Marketing Campaign", "assets/img/portfolio/5.jpg"],
-    ["photography", "Product Photography Collection", "assets/img/portfolio/1.jpg"],
-    ["photography", "Brand & Lifestyle Photography", "assets/img/portfolio/2.jpg"],
-    ["photography", "Editorial Photography Series", "assets/img/portfolio/3.jpg"]
+    ["video", "Brand Story Film", "assets/img/portfolio/port bg.jpg"],
+    ["video", "Product Video Campaign", "assets/img/portfolio/port bg.jpg"],
+    ["video", "Short-form Video Series", "assets/img/portfolio/port bg.jpg"],
+    ["digital-marketing", "Search & Lead Generation", "assets/img/portfolio/port bg.jpg"],
+    ["digital-marketing", "Paid Media Campaign", "assets/img/portfolio/port bg.jpg"],
+    ["digital-marketing", "Integrated Marketing Campaign", "assets/img/portfolio/port bg.jpg"],
+    ["photography", "Product Photography Collection", "assets/img/portfolio/port bg.jpg"],
+    ["photography", "Brand & Lifestyle Photography", "assets/img/portfolio/port bg.jpg"],
+    ["photography", "Editorial Photography Series", "assets/img/portfolio/port bg.jpg"]
   ];
 
   var SOCIAL_ICONS = {
