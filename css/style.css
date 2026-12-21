@@ -52,7 +52,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-sh
 header.s,header.menu-open{background:linear-gradient(180deg,#000,#0b0b12);box-shadow:0 4px 24px #000a}
 .nv{display:flex;align-items:center;justify-content:space-between;height:var(--hd)}
 .logo{display:inline-flex;align-items:center}
-.logo img,footer .logo img{height:42px;width:auto}
+.logo img,footer .logo img{height:78px;width:auto}
 .logo-txt{font:700 1.35rem Sora,sans-serif;letter-spacing:.02em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nv ul{display:flex;gap:26px}
 .nv ul a{font-size:15px;opacity:.85;transition:opacity .2s,color .2s;position:relative}
