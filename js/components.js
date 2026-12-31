@@ -248,8 +248,9 @@
   R.blog = function (el) {
     var n = +el.dataset.limit || POSTS.length;
     return '<div class="grid bl">' + POSTS.slice(0, n).map(function (b, i) {
-      return '<article class="sv" data-r><img src="' + esc(b[4] || ('assets/img/blog/' + (i + 1) + '.jpg')) + '" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + b[1] + " | " + b[2] + '</div>' +
-        '<h3><a href="blog_single.html">' + b[0] + "</a></h3><p>" + b[3] + '</p><a class="more" href="blog_single.html">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></article>';
+      var key=b[5]||b[6]||String(b[0]||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      return '<article class="sv" data-r><img src="' + esc(b[4] || ('assets/img/blog/' + (i + 1) + '.jpg')) + '" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + esc(b[1]) + " | " + esc(b[2]) + '</div>' +
+        '<h3><a href="blog_single.html?slug=' + encodeURIComponent(key) + '">' + esc(b[0]) + "</a></h3><p>" + esc(b[3]) + '</p><a class="more" href="blog_single.html?slug=' + encodeURIComponent(key) + '">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></article>';
     }).join("") + "</div>";
   };
 
@@ -321,7 +322,7 @@
     var changed = [];
     var services=(d.services||[]).filter(function(x){return x.visible!==false;}).map(function(x){return [x.icon||"circle",x.name,x.summary,x.gradient||"#ff5a3c,#c026d3",x.description||x.summary,x.deliverables||[],x.benefit||""];});
     var testimonials=(d.testimonials||[]).filter(function(x){return x.visible!==false;}).map(function(x){return {name:x.name,business:x.company,quote:x.review,rating:x.rating||5,lang:x.language};});
-    var posts=(d.posts||[]).filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image];});
+    var posts=(d.posts||[]).filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image,x.slug,x.id];});
     var works=(d.portfolio||[]).filter(function(x){return x.visible!==false;}).map(function(x){return [x.category||"",x.title,x.image,x.url,x.featured];});
     if(services.length){SERVICES=services;changed.push("services","service-details","footer");}
     if(testimonials.length){TESTIMONIALS=testimonials;changed.push("testimonials");}
