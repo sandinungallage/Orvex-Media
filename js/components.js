@@ -248,7 +248,7 @@
   R.blog = function (el) {
     var n = +el.dataset.limit || POSTS.length;
     return '<div class="grid bl">' + POSTS.slice(0, n).map(function (b, i) {
-      var key=b[5]||b[6]||String(b[0]||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      var key=b[6]||b[5]||String(b[0]||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       return '<article class="sv" data-r><img src="' + esc(b[4] || ('assets/img/blog/' + (i + 1) + '.jpg')) + '" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + esc(b[1]) + " | " + esc(b[2]) + '</div>' +
         '<h3><a href="blog_single.html?slug=' + encodeURIComponent(key) + '">' + esc(b[0]) + "</a></h3><p>" + esc(b[3]) + '</p><a class="more" href="blog_single.html?slug=' + encodeURIComponent(key) + '">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div></article>';
     }).join("") + "</div>";

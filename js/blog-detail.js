@@ -7,16 +7,28 @@
   var titleNode = document.getElementById("post-title");
   var categoryNode = document.getElementById("post-category");
   function meta(selector, value) { var node = document.querySelector(selector); if (node) node.setAttribute("content", value); }
-  function postHref(post) { return "blog_single.html?slug=" + encodeURIComponent(post.slug || post.id); }
+  function postHref(post) { return "blog_single.html?id=" + encodeURIComponent(post.id || post.slug); }
+  function loadLatest() {
+    var list = document.getElementById("latest-posts");
+    fetch("/api/public/content", { credentials: "same-origin", cache: "no-store" })
+      .then(function (response) { if (!response.ok) throw new Error("Posts are unavailable"); return response.json(); })
+      .then(function (data) {
+        var published = Array.isArray(data.posts) ? data.posts.filter(function (item) { return item && item.status === "published"; }) : [];
+        var latest = published.slice().reverse().slice(0, 3);
+        if (list) list.innerHTML = latest.length ? latest.map(function (item) { return '<li><a href="' + postHref(item) + '">' + esc(item.title) + "</a></li>"; }).join("") : "<li>No published posts yet.</li>";
+      })
+      .catch(function () { if (list) list.innerHTML = '<li><a href="blog.html">Browse all posts</a></li>'; });
+  }
   function fail(message) {
     titleNode.textContent = "Article unavailable";
     categoryNode.textContent = "Blog";
     article.innerHTML = "<p>" + esc(message) + ' <a class="link" href="blog.html">Browse all posts</a>.</p>';
     document.title = "Article unavailable | ORVEX Media Blog";
   }
+  loadLatest();
   if (!key) { fail("This article link is missing its post identifier"); return; }
-  fetch("/api/public/posts/" + encodeURIComponent(key), { credentials: "same-origin" })
-    .then(function (response) { if (!response.ok) throw new Error("This post could not be found"); return response.json(); })
+  fetch("/api/public/posts/" + encodeURIComponent(key), { credentials: "same-origin", cache: "no-store" })
+    .then(function (response) { if (!response.ok) return response.json().catch(function () { return {}; }).then(function (payload) { throw new Error(payload.error || "This post could not be found"); }); return response.json(); })
     .then(function (post) {
       var title = post.title || "Untitled post";
       var description = post.seo_description || post.excerpt || "Insights from ORVEX Media.";
@@ -33,10 +45,5 @@
         (post.excerpt ? '<p class="post-excerpt">' + esc(post.excerpt) + "</p>" : "") + (body || "<p>This post does not have body content yet.</p>");
       var crumb = document.querySelector(".bc");
       if (crumb) crumb.innerHTML = '<a href="index.html">Home</a> / <a href="blog.html">Blog</a> / ' + esc(title);
-      fetch("/api/public/content", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (data) {
-        var related = (data.posts || []).filter(function (item) { return String(item.id) !== String(post.id); }).slice(0, 3);
-        var list = document.getElementById("latest-posts");
-        if (list) list.innerHTML = related.length ? related.map(function (item) { return '<li><a href="' + postHref(item) + '">' + esc(item.title) + "</a></li>"; }).join("") : "<li>No other posts yet.</li>";
-      }).catch(function () { var list = document.getElementById("latest-posts"); if (list) list.innerHTML = "<li>Posts are unavailable.</li>"; });
     }).catch(function (error) { fail(error.message); });
 })();
