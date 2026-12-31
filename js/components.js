@@ -42,14 +42,8 @@
     { business: "Cherry Petals", rating: 5, name: "U.P. Udawaththa", quote: "ORVEX brought our online store to life with a beautifully designed e-commerce website. Customers can easily explore products and purchase directly through our website. We’re extremely happy with the result!" }
   ];
 
-  var POSTS = [
-    ["5 Social Media Trends to Watch in 2027", "December 15, 2026", "Marketing", "A quick look at the content formats and platform shifts that will shape how brands show up online next year."],
-    ["Why Your Brand Identity Is More Than a Logo", "December 10, 2026", "Branding", "Colors, voice, visuals and consistency: what really makes a brand memorable and trusted."],
-    ["How Short-Form Video Drives Real Business Results", "December 5, 2026", "Video", "Short videos are more than entertainment. Here is how to turn views into leads and sales."],
-    ["Website Design Mistakes That Cost You Customers", "November 28, 2026", "Web Design", "Slow pages, unclear messaging and hidden contact details: the common problems that send visitors away."],
-    ["A Simple Content Calendar to Keep Your Brand Consistent", "November 20, 2026", "Social Media", "Plan once, post with confidence. A straightforward way to stay consistent without burning out."],
-    ["SEO Basics Every Small Business Should Know", "November 12, 2026", "SEO", "The simple, practical steps that help customers find your business when they search online."]
-  ];
+  // Blog posts come only from the persistent CMS API. Never show stale bundled copies.
+  var POSTS = [];
 
   var FILTERS = [["graphic-design", "Graphic Design"], ["social-media", "Social Media"], ["web-design", "Web Design"], ["video", "Video"], ["digital-marketing", "Digital Marketing"], ["photography", "Photography"]];
   var WORKS = [
@@ -247,6 +241,7 @@
 
   R.blog = function (el) {
     var n = +el.dataset.limit || POSTS.length;
+    if (!POSTS.length) return '<div class="grid bl"><p class="blog-empty" role="status">No published posts yet.</p></div>';
     return '<div class="grid bl">' + POSTS.slice(0, n).map(function (b, i) {
       var key=b[5]||b[6]||String(b[0]||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       return '<article class="sv" data-r><img src="' + esc(b[4] || ('assets/img/blog/' + (i + 1) + '.jpg')) + '" alt="" loading="lazy" width="640" height="400"><div class="bb"><div class="m">' + esc(b[1]) + " | " + esc(b[2]) + '</div>' +
@@ -334,4 +329,14 @@
     changed.filter(function(name,index,all){return all.indexOf(name)===index;}).forEach(refresh);
     if (changed.length) document.dispatchEvent(new CustomEvent("orvex:components-updated"));
   }).catch(function(){});
+  // Keep already-open public tabs in sync with admin deletions and refetch on return.
+  function refreshBlogFromServer() {
+    fetch("/api/public/content", {credentials:"same-origin", cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("API unavailable");return r.json();}).then(function(d){
+      POSTS=(d.posts||[]).filter(function(x){return x.status==="published";}).map(function(x){return [x.title,x.date||x.created_at||"",x.category||"",x.excerpt,x.featured_image,x.slug,x.id];});
+      refresh("blog");
+    }).catch(function(){});
+  }
+  window.addEventListener("focus", refreshBlogFromServer);
+  document.addEventListener("visibilitychange", function(){if(!document.hidden)refreshBlogFromServer();});
+  try { var channel=new BroadcastChannel("orvex-content"); channel.onmessage=function(event){if(event.data&&event.data.type==="posts-deleted")refreshBlogFromServer();}; } catch (_) {}
 })();
