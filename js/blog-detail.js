@@ -2,7 +2,10 @@
   "use strict";
   var esc = function (value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); };
   var params = new URLSearchParams(window.location.search);
-  var key = params.get("slug") || params.get("id");
+  var pathMatch = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+  var pathKey = "";
+  if (pathMatch) { try { pathKey = decodeURIComponent(pathMatch[1]); } catch (_) { pathKey = pathMatch[1]; } }
+  var key = (params.get("slug") || params.get("id") || pathKey).trim();
   var article = document.getElementById("post-article");
   var titleNode = document.getElementById("post-title");
   var categoryNode = document.getElementById("post-category");
@@ -13,7 +16,7 @@
     function clean(node) { Array.from(node.childNodes).forEach(function (child) { if (child.nodeType !== 1) return; if (!allowed[child.tagName]) { child.replaceWith(...Array.from(child.childNodes)); return; } Array.from(child.attributes).forEach(function (attr) { var name = attr.name.toLowerCase(), value = attr.value; if (child.tagName === "IMG" && (name === "src" || name === "alt" || name === "style")) { if (name === "src" && !/^\/(?:assets\/uploads\/|assets\/img\/)/.test(value)) child.removeAttribute(attr.name); else if (name === "style" && !/^width:\s*(?:\d{1,3}%|\d{1,4}px);?\s*(?:height:\s*auto;?)?$/i.test(value)) child.removeAttribute(attr.name); } else if (child.tagName === "A" && ["href","target","rel"].includes(name)) { if (name === "href" && !/^(https?:|mailto:|#|\/)/i.test(value)) child.removeAttribute(attr.name); } else child.removeAttribute(attr.name); }); clean(child); }); }
     clean(doc.body); return doc.body.innerHTML;
   }
-  function postHref(post) { return "blog_single.html?id=" + encodeURIComponent(post.id || post.slug); }
+  function postHref(post) { return "/blog/" + encodeURIComponent(post.slug || post.id); }
   function loadLatest() {
     var list = document.getElementById("latest-posts");
     fetch("/api/public/content", { credentials: "same-origin", cache: "no-store" })
@@ -28,8 +31,11 @@
   function fail(message) {
     titleNode.textContent = "Article unavailable";
     categoryNode.textContent = "Blog";
-    article.innerHTML = "<p>" + esc(message) + ' <a class="link" href="blog.html">Browse all posts</a>.</p>';
     document.title = "Article unavailable | ORVEX Media Blog";
+    var crumb = document.querySelector(".bc");
+    if (crumb) crumb.innerHTML = '<a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Article unavailable';
+    article.innerHTML = "<p>" + esc(message) + ' <a class="link" href="blog.html">Browse all posts</a>.</p>';
+    article.classList.add("article-unavailable");
   }
   loadLatest();
   if (!key) { fail("This article link is missing its post identifier"); return; }
@@ -51,5 +57,7 @@
         (post.excerpt ? '<p class="post-excerpt">' + esc(post.excerpt) + "</p>" : "") + (post.author ? '<p class="post-author">By ' + esc(post.author) + "</p>" : "") + (body || "<p>This post does not have body content yet.</p>");
       var crumb = document.querySelector(".bc");
       if (crumb) crumb.innerHTML = '<a href="index.html">Home</a> / <a href="blog.html">Blog</a> / ' + esc(title);
+      var about = document.querySelector(".art .bx");
+      if (about && post.author) about.innerHTML = '<h4>About the Author</h4><p><b>' + esc(post.author) + '.</b> The ORVEX Media team shares ideas and lessons to help brands defy the ordinary and define the digital.</p>';
     }).catch(function (error) { fail(error.message); });
 })();
