@@ -7,6 +7,12 @@
   var titleNode = document.getElementById("post-title");
   var categoryNode = document.getElementById("post-category");
   function meta(selector, value) { var node = document.querySelector(selector); if (node) node.setAttribute("content", value); }
+  function safeBody(html) {
+    var doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+    var allowed = { P:1, BR:1, H2:1, H3:1, STRONG:1, B:1, EM:1, I:1, U:1, UL:1, OL:1, LI:1, BLOCKQUOTE:1, A:1, IMG:1, DIV:1 };
+    function clean(node) { Array.from(node.childNodes).forEach(function (child) { if (child.nodeType !== 1) return; if (!allowed[child.tagName]) { child.replaceWith(...Array.from(child.childNodes)); return; } Array.from(child.attributes).forEach(function (attr) { var name = attr.name.toLowerCase(), value = attr.value; if (child.tagName === "IMG" && (name === "src" || name === "alt" || name === "style")) { if (name === "src" && !/^\/(?:assets\/uploads\/|assets\/img\/)/.test(value)) child.removeAttribute(attr.name); else if (name === "style" && !/^width:\s*(?:\d{1,3}%|\d{1,4}px);?\s*(?:height:\s*auto;?)?$/i.test(value)) child.removeAttribute(attr.name); } else if (child.tagName === "A" && ["href","target","rel"].includes(name)) { if (name === "href" && !/^(https?:|mailto:|#|\/)/i.test(value)) child.removeAttribute(attr.name); } else child.removeAttribute(attr.name); }); clean(child); }); }
+    clean(doc.body); return doc.body.innerHTML;
+  }
   function postHref(post) { return "blog_single.html?id=" + encodeURIComponent(post.id || post.slug); }
   function loadLatest() {
     var list = document.getElementById("latest-posts");
@@ -39,10 +45,10 @@
       meta('meta[property="og:title"]', post.seo_title || title);
       meta('meta[property="og:description"]', description);
       var image = post.featured_image || "";
-      var body = String(post.body || "").split(/\n\s*\n/).map(function (part) { return part.trim(); }).filter(Boolean).map(function (part) { return "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      var body = /<\/?(?:p|h2|h3|ul|ol|blockquote|img|div|strong|em|u|br)\b/i.test(String(post.body || "")) ? safeBody(post.body) : String(post.body || "").split(/\n\s*\n/).map(function (part) { return part.trim(); }).filter(Boolean).map(function (part) { return "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>"; }).join("");
       article.innerHTML = (image ? '<img src="' + esc(image) + '" alt="' + esc(title) + '" width="1200" height="675">' : "") +
         '<div class="m">' + esc(post.date || post.created_at || "") + (post.category ? " | " + esc(post.category) : "") + "</div>" +
-        (post.excerpt ? '<p class="post-excerpt">' + esc(post.excerpt) + "</p>" : "") + (body || "<p>This post does not have body content yet.</p>");
+        (post.excerpt ? '<p class="post-excerpt">' + esc(post.excerpt) + "</p>" : "") + (post.author ? '<p class="post-author">By ' + esc(post.author) + "</p>" : "") + (body || "<p>This post does not have body content yet.</p>");
       var crumb = document.querySelector(".bc");
       if (crumb) crumb.innerHTML = '<a href="index.html">Home</a> / <a href="blog.html">Blog</a> / ' + esc(title);
     }).catch(function (error) { fail(error.message); });
