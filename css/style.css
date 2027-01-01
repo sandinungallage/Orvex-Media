@@ -368,7 +368,7 @@ body.intro-active{overflow:hidden}
 .site-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,rgba(109,93,252,.105),transparent 34%),radial-gradient(ellipse at 50% 65%,rgba(255,90,60,.055),transparent 42%),#050507;opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.22,.61,.36,1),visibility .75s}
 .site-intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.018) 50%,transparent 70%);transform:translateX(-100%);animation:intro-sheen 2s ease-in-out .2s both}
 .intro-content{position:relative;display:flex;align-items:center;flex-direction:column;width:min(88vw,460px);text-align:center;animation:intro-arrive .85s cubic-bezier(.2,.75,.25,1) both}
-.intro-logo{width:clamp(82px,13vw,118px);height:clamp(82px,13vw,118px);object-fit:contain;filter:drop-shadow(0 8px 32px rgba(192,38,211,.2));animation:intro-logo-in 1s cubic-bezier(.2,.75,.25,1) both}
+.intro-logo{width:clamp(150px,24vw,230px);height:clamp(150px,24vw,230px);object-fit:contain;filter:drop-shadow(0 8px 32px rgba(192,38,211,.2));animation:intro-logo-in 1s cubic-bezier(.2,.75,.25,1) both}
 .intro-wordmark{margin-top:14px;font:700 clamp(1.45rem,4vw,2rem)/1 Sora,sans-serif;letter-spacing:.16em;color:#f4f4f7}
 .intro-wordmark i{display:block;margin-top:8px;font:500 .56em/1 "DM Sans",sans-serif;font-style:normal;letter-spacing:.48em;color:#aaa8b5}
 .intro-tagline{margin-top:24px;color:#d3d0da;font:500 clamp(.82rem,2.5vw,1rem)/1.5 "DM Sans",sans-serif;letter-spacing:.045em}
