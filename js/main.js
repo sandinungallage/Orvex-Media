@@ -6,6 +6,28 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Premium first-visit intro. The markup is present in each public page so it
+     covers the first paint; this shared handler releases it as soon as the
+     document is ready, with a short cap for slow media or network requests. */
+  var intro = $("#site-intro");
+  if (intro) {
+    var introStarted = performance.now(), introDone = false;
+    function dismissIntro() {
+      if (introDone) return;
+      introDone = true;
+      var wait = Math.max(0, 650 - (performance.now() - introStarted));
+      window.setTimeout(function () {
+        intro.classList.add("is-leaving");
+        document.body.classList.remove("intro-active");
+        window.setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, reduce ? 0 : 800);
+      }, wait);
+    }
+    document.body.classList.add("intro-active");
+    if (document.readyState === "complete") dismissIntro();
+    else window.addEventListener("load", dismissIntro, { once: true });
+    window.setTimeout(dismissIntro, 2200);
+  }
+
   /* Footer year */
   $$("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
 
